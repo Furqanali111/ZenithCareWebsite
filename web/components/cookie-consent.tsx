@@ -107,7 +107,8 @@ export function CookieConsent({ gaId }: { gaId?: string }) {
         <div
           role="dialog"
           aria-label="Cookie consent"
-          className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background p-3 shadow-lg md:p-4"
+          // Hidden while a modal (mobile menu) is open: Radix makes it inert then, and it would cover the menu.
+          className="fixed inset-x-0 bottom-0 z-[60] [body[data-scroll-locked]_&]:hidden border-t border-border bg-background p-3 shadow-lg md:p-4"
         >
           <div className="mx-auto flex max-w-5xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-xs text-body-ink md:text-sm">
