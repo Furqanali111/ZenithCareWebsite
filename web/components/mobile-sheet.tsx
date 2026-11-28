@@ -49,7 +49,7 @@ export default function MobileSheet({
         <SheetHeader>
           <SheetTitle className="font-serif text-base">{site.name}</SheetTitle>
         </SheetHeader>
-        <nav aria-label="Mobile" className="mt-6 flex flex-col gap-1 px-4">
+        <nav aria-label="Mobile" className="mt-6 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 pb-6">
           <MobileGroup label="Services" items={services} close={close} />
           <MobileGroup label="Who we serve" items={whoWeServe} close={close} />
           {main.map((item) => (
