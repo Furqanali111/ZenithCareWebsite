@@ -4,7 +4,8 @@ import { pageMetadata, JsonLd, breadcrumbLd } from "@/lib/seo";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CPT_BASE, cptByProgram, cptPath, programMeta, type CptProgram } from "@/lib/cpt-codes";
+import { CPT_BASE, cptByProgram, cptPath, getCpt, programMeta, type CptProgram } from "@/lib/cpt-codes";
+import { PFS_2026, PFS_CHECKED } from "@/lib/pfs-rates";
 
 export const metadata: Metadata = pageMetadata({
   path: CPT_BASE,
@@ -36,6 +37,8 @@ export default function CptCodesIndexPage() {
         supplies the clinical staff time. Educational summaries, not billing
         advice.
       </PageHero>
+
+      <RateTable />
 
       {PROGRAMS.map((p, i) => {
         const meta = programMeta[p];
@@ -86,5 +89,81 @@ export default function CptCodesIndexPage() {
         );
       })}
     </>
+  );
+}
+
+const usd = (n: number) => `$${n.toFixed(2)}`;
+
+function RateTable() {
+  return (
+    <section id="rates-2026" className="section-rhythm border-t border-border/60">
+      <div className="mx-auto max-w-4xl px-6">
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-brand-ink md:text-3xl">
+          2026 Medicare care management reimbursement rates
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-body-ink">
+          National payment amounts for calendar year 2026, not adjusted for locality. Your
+          actual payment depends on your Medicare locality and payer. Checked {PFS_CHECKED}.
+        </p>
+        <div
+          role="region"
+          aria-label="2026 rate table"
+          tabIndex={0}
+          className="mt-6 overflow-x-auto rounded-xl border border-border"
+        >
+          <table className="w-full min-w-[34rem] bg-card text-left text-sm">
+            <caption className="sr-only">
+              2026 Medicare national non-facility and facility rates by CPT code.
+            </caption>
+            <thead className="text-xs text-muted-foreground">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">CPT</th>
+                <th scope="col" className="px-4 py-3 font-semibold">What it covers</th>
+                <th scope="col" className="px-4 py-3 text-right font-semibold">Non-facility</th>
+                <th scope="col" className="px-4 py-3 text-right font-semibold">Facility</th>
+              </tr>
+            </thead>
+            {PFS_2026.map((g) => (
+              <tbody key={g.program} className="divide-y divide-border/70 text-ink-strong">
+                <tr className="border-t border-border bg-surface-tint">
+                  <th scope="colgroup" colSpan={4} className="px-4 py-2 font-semibold text-brand-ink">
+                    {g.program}
+                  </th>
+                </tr>
+                {g.rows.map(([code, covers, nonFacility, facility]) => (
+                  <tr key={code}>
+                    <th scope="row" className="px-4 py-3 font-mono font-medium text-brand-accent">
+                      {getCpt(code) ? (
+                        <Link href={cptPath(code)} className="underline-offset-2 hover:underline">
+                          {code}
+                        </Link>
+                      ) : (
+                        code
+                      )}
+                    </th>
+                    <td className="px-4 py-3 leading-snug">{covers}</td>
+                    <td className="px-4 py-3 text-right font-mono tabular-nums">{usd(nonFacility)}</td>
+                    <td className="px-4 py-3 text-right font-mono tabular-nums">{usd(facility)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Source: CMS 2026 Physician Fee Schedule relative values and the non-qualifying APM
+          conversion factor of $33.4009. Confirm in the{" "}
+          <a
+            href="https://www.cms.gov/medicare/physician-fee-schedule/search"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-brand-accent hover:underline"
+          >
+            CMS fee schedule lookup tool
+          </a>{" "}
+          before you bill.
+        </p>
+      </div>
+    </section>
   );
 }

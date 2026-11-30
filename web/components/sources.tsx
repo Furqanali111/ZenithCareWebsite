@@ -1,5 +1,15 @@
 // Primary-source links for claims about Medicare codes, fees and denials.
-// Landing pages only (stable); deep links to CMS PDFs move often.
+// Landing pages and Federal Register documents only (stable); CMS PDF links move often.
+// shortcut: one rule per year; swap for the next year's when the site's rates move to it.
+const CMS_PFS_2026_RULE = {
+  label: "CY 2026 Physician Fee Schedule final rule (Federal Register, 5 November 2025)",
+  href: "https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm",
+};
+// shortcut: one CMS PDF, already linked from several posts; recheck if CMS moves it.
+export const CMS_CCM_BOOKLET = {
+  label: "CMS Chronic Care Management booklet",
+  href: "https://www.cms.gov/files/document/chroniccaremanagement.pdf",
+};
 const CMS_PFS = {
   label: "CMS Physician Fee Schedule",
   href: "https://www.cms.gov/medicare/payment/fee-schedules/physician",
@@ -14,7 +24,7 @@ const X12_CARC = {
 };
 
 export const SOURCES = {
-  care: [CMS_PFS, CMS_MLN],
+  care: [CMS_PFS_2026_RULE, CMS_PFS, CMS_MLN],
   denial: [X12_CARC, CMS_MLN],
 } as const;
 
