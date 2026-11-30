@@ -195,8 +195,17 @@ export function organizationLd(): JsonLd {
     logo: abs(globalSeo.logo || "/logo.png"),
     description: site.tagline,
     sameAs: [site.linkedin, site.facebook, site.instagram, ...structured.organizationSameAs],
-    // Same @ids the /about page gives each founder.
-    founder: founders.map((f) => ref(personId(f.initials))),
+    // Defined here so every page's reviewedBy @id resolves to a real Person.
+    founder: founders.map((f) =>
+      personLd({
+        id: personId(f.initials),
+        name: f.name,
+        jobTitle: f.title,
+        path: "/about",
+        bio: f.intro,
+        hasCredential: f.credential ? [f.credential] : undefined,
+      }),
+    ),
     // Services Zenith offers, surfaced so search + AI engines can map the
     // brand to its full offering catalogue across the three service
     // categories (care management, revenue cycle, virtual staffing). Mirrors

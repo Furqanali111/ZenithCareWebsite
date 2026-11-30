@@ -7,6 +7,8 @@
  * fully-enrolled panel therefore nets ~ $13,200/month, which matches the
  * roadmap's revenue framing.
  *
+ * Exact 2026 figures live in pfs-rates.ts; a test keeps these rounded copies in step.
+ *
  * We render the result as a ±10% range so the UI never pretends to be exact, 
  * actual mix of CPT 99439 / 99487 / 99489 add-ons swings the number both ways.
  *
@@ -17,11 +19,11 @@
  */
 export const CPT_RATES = {
   "99490": 66,
-  "99439": 46,
-  "99487": 132,
-  "99489": 70,
-  "99491": 83,
-  "99437": 59,
+  "99439": 50,
+  "99487": 144,
+  "99489": 78,
+  "99491": 89,
+  "99437": 63,
 } as const;
 
 export type CptCode = keyof typeof CPT_RATES;

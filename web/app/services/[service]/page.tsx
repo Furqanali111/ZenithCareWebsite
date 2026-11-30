@@ -18,7 +18,7 @@ import { TrustStrip } from "@/components/trust-strip";
 import { FeatureGrid } from "@/components/feature-grid";
 import { ScrollStack } from "@/components/scroll-stack";
 import { FaqSection } from "@/components/faq-section";
-import { Sources, SOURCES } from "@/components/sources";
+import { Sources, SOURCES, CMS_CCM_BOOKLET } from "@/components/sources";
 import { CONTENT_UPDATED } from "@/lib/site";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import {
@@ -305,7 +305,16 @@ export default async function ServicePage({
         tone="surface"
       />
 
-      {s.category === "staffing" ? null : <Sources links={SOURCES.care} updated={CONTENT_UPDATED} />}
+      {s.category === "staffing" ? null : (
+        <Sources
+          links={
+            ["chronic-care-management", "principal-care-management"].includes(s.slug)
+              ? [CMS_CCM_BOOKLET, ...SOURCES.care]
+              : SOURCES.care
+          }
+          updated={CONTENT_UPDATED}
+        />
+      )}
 
       {/* ─── Related services (same category, excluding current) ─────── */}
       <RelatedServices current={s} />
