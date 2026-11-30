@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CPT_RATES } from "@/lib/roi";
-import { pageMetadata, JsonLd, serviceLd, breadcrumbLd } from "@/lib/seo";
+import { pageMetadata, JsonLd, serviceLd, breadcrumbLd, webPageLd, serviceId } from "@/lib/seo";
 import { RoiCalculator } from "@/components/roi-calculator";
 
 const PATH = "/roi-calculator";
@@ -17,6 +17,13 @@ export default function RoiCalculatorPage() {
     <>
       <JsonLd
         data={[
+          webPageLd({
+            path: PATH,
+            name: "CCM ROI Calculator",
+            description: DESCRIPTION,
+            about: serviceId(PATH),
+            mainEntity: serviceId(PATH),
+          }),
           serviceLd({
             name: "Chronic Care Management ROI Estimator",
             description: DESCRIPTION,
