@@ -8,7 +8,7 @@
   "time": "At least 16 days of data in a 30-day period",
   "performer": "Device supplied and data collected; no staff time threshold",
   "frequency": "Once per 30-day period per patient",
-  "rate": "~$47 per month",
+  "rate": "~$52 per month",
   "requirements": [
     "Setup already documented (98975) and an active RTM order",
     "A data log showing the days with respiratory data",

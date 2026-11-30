@@ -19,7 +19,7 @@
   "time": "Each additional 20 minutes beyond the first 20",
   "performer": "The billing practitioner or therapist, or staff under general supervision where incident-to billing applies",
   "frequency": "Add-on to 98980; monthly limits apply",
-  "rate": "Varies by locality",
+  "rate": "~$41",
   "requirements": [
     "98980 supported for the same patient and month",
     "Time log showing minutes beyond the first 20",
