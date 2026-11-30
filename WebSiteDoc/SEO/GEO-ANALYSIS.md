@@ -1,169 +1,133 @@
 # GEO Analysis: thezcs.com
 
-Audit date: 2026-11-30. Method: live fetch of `robots.txt`, `llms.txt`, `sitemap.xml` (97 URLs) and 11 key pages as raw HTML (no JavaScript), user-agent tests per crawler, JSON-LD parse, schema source check in `web/lib/seo.tsx`, and web searches for off-site brand mentions.
+Re-audit date: 2026-11-30, after PR 190 was merged and live. Previous score: 70.
 
-Framing (per Google's AI optimization guide): optimizing for AI search is still SEO. Findings below are SEO fundamentals applied to AI-search surfaces.
+Method: all 97 sitemap URLs fetched as raw HTML with the `OAI-SearchBot` user agent (no JavaScript), parsed for status, headings, titles, descriptions, canonicals, JSON-LD and rate text; `robots.txt`, `llms.txt`; web searches for off-site mentions. Per-crawler user-agent tests are from the first audit the same day (`robots.txt` is unchanged).
 
----
-
-## Fix status (branch `feature/geo-fixes`, 2026-11-30)
-
-| Item | Status |
-|---|---|
-| 8.1 Person nodes | Done: both founders are now defined inside the `Organization` node on every page. No LinkedIn `sameAs` (personal URLs not provided). |
-| 8.3 Specific sources | Done in part: CY2026 PFS final rule added to care-management sources, CCM booklet added to CCM and PCM service pages. Claim-by-claim source lines (10.3) not done. |
-| 10.1 CCM billing guide lead | Done. New text needs clinical review. |
-| 8.5 Person as article author | Withdrawn: the company drafts articles and Muhammad Usman reviews them, so naming him as author would be inaccurate. |
-| 8.4 Reimbursement table | Done as a section of the CPT codes index (`#rates-2026`), rates computed from CMS 2026 data; outdated rates elsewhere on the site corrected. CSV download and Dataset schema not done. |
-| 8.2 Off-site presence | Open: not a code change. |
-| 10.2, 10.5 Service tables and diagrams | Open: design work. |
-| 10.4 Reviewer block on `/about` | Open: founder profiles were removed on purpose (`a5c442a`), needs a decision. |
+Framing (per Google's AI optimization guide): optimizing for AI search is still SEO.
 
 ---
 
-## 1. GEO Readiness Score: 70 / 100
+## Follow-up (branch `feature/geo-short-answers`, 2026-11-30, not yet live)
 
-| Criterion | Weight | Score | Why |
-|---|---|---|---|
-| Citability | 25 | 20 | "The short answer" blocks, "X is..." definitions, at-a-glance tables, specific 2026 figures. Lead answers are in the first 30% of articles. |
-| Structural readability | 20 | 17 | Clean H1 > H2 > H3, question-style H2s in articles, tables for code comparisons, FAQ blocks. Service H1s are slogans, not answers. |
-| Multi-modal | 15 | 8 | Interactive ROI calculator and data tables. No video, no charts or diagrams in articles, cover images only. |
-| Authority and brand | 20 | 7 | Dates and a visible PharmD reviewer are good. Reviewer has no Person node in the schema graph, sources are hub pages, and there are no off-site brand mentions found. |
-| Technical accessibility | 20 | 18 | Fully server-rendered, every AI crawler gets HTTP 200, HSTS on. Pages are heavy (580 to 710 KB HTML, about 65% inline script). |
+- Short answers added to the 12 articles in section 7. Needs clinical review.
+- The four non-Medicare articles now list their own sources (section 9, item 4).
+- `/roi-calculator` now emits its `WebPage` node (section 9, item 5).
 
-The site itself is well built for AI extraction. The score is held back almost entirely by entity and brand signals that live off the site.
+---
 
-## 2. Platform breakdown (qualitative, not measured)
+## 1. GEO Readiness Score: 74 / 100
 
-No AI-visibility tool (DataForSEO, SE Ranking, Profound) was run, so there are no platform scores.
+A judgment score, not a tool measurement.
+
+| Criterion | Weight | Score | Change | Why |
+|---|---|---|---|---|
+| Citability | 25 | 21 | +1 | Full rate table with exact 2026 figures is live. 8 of 20 articles have a "short answer" block. |
+| Structural readability | 20 | 17 | 0 | One H1 on every page, question headings, tables, FAQs. Service H1s are still slogans. |
+| Multi-modal | 15 | 8 | 0 | Calculator and tables. No video or diagrams. |
+| Authority and brand | 20 | 10 | +3 | Reviewer now resolves to a Person with PharmD; rates sourced to the Federal Register. Still no off-site mentions, and a same-name company exists. |
+| Technical accessibility | 20 | 18 | 0 | 97 of 97 pages return 200, server-rendered, canonical, indexable. HTML up to 709 KB. |
+
+The remaining gap is mostly off the site.
+
+## 2. What PR 190 fixed (verified live)
+
+- Founder and reviewer `Person` nodes: present (`/about` carries both).
+- 2026 rate table: live at `/services/care-management/cpt-codes#rates-2026` with the CMS values.
+- Outdated rates: none of the old figures found on any of the 97 pages.
+- "Physician spends the complex CCM time" error: not found on any page.
+- CY2026 PFS final rule linked on 50 pages.
+
+## 3. Platform breakdown (qualitative, not measured)
+
+No AI-visibility tool was run, so there are no platform scores.
 
 | Platform | Readiness | Main limiter |
 |---|---|---|
-| Google AI Overviews | Good on-page, unproven in practice | AIO cites pages that already rank. The site is weeks old; rankings decide this. |
-| Google AI Mode | Moderate | Draws a wider pool and weights entity authority and freshness. Freshness is strong (all lastmod Oct to Nov 2026); entity authority is weak. |
-| ChatGPT Search | Moderate | `OAI-SearchBot` allowed. ChatGPT leans on Wikipedia and well-known entities; Zenith has neither. Bing indexing status not checked. |
-| Perplexity | Weak to moderate | `PerplexityBot` allowed. Perplexity leans heavily on Reddit; no Reddit presence found. |
-| Bing Copilot | Unknown | Depends on Bing index. Not checked in Bing Webmaster Tools. |
+| Google AI Overviews | Good on-page, unproven | Cites pages that already rank; rankings not checked. |
+| Google AI Mode | Moderate | Weights entity authority, which is weak. Freshness is strong. |
+| ChatGPT Search | Moderate | Little-known entity; name shared with other companies. |
+| Perplexity | Weak to moderate | No Reddit or community presence found. |
+| Bing Copilot | Unknown | Bing index coverage not checked. |
 
-## 3. AI crawler access status
+## 4. AI crawler access
 
-`robots.txt` is `User-agent: * / Allow: /` with only `/keystatic` and `/api/keystatic` disallowed. No bot-specific rules. Each crawler was also tested live on `/services/chronic-care-management` with its user-agent string: all returned HTTP 200 with full content (no WAF or Vercel bot block).
-
-**Search citability crawlers**
+`robots.txt`: `User-agent: * / Allow: /`, with `/keystatic` and `/api/keystatic` disallowed.
 
 | Crawler | Governs | Status |
 |---|---|---|
-| Googlebot | Google Search, AI Overviews, AI Mode | Allowed, 200 |
-| OAI-SearchBot | ChatGPT Search citations | Allowed, 200 |
-| Claude-SearchBot | Claude search citations | Allowed, 200 |
-| PerplexityBot | Perplexity search | Allowed, 200 |
-| Applebot | Siri, Spotlight, Safari | Allowed (wildcard), not UA-tested |
-| bingbot | Bing, Copilot, ChatGPT's Bing grounding | Allowed, 200 (serves a larger 980 KB blocking-render HTML, normal Next.js behavior for listed bots) |
+| Googlebot | Google Search, AI Overviews, AI Mode | Allowed |
+| OAI-SearchBot | ChatGPT Search citations | Allowed, 97/97 pages 200 |
+| Claude-SearchBot | Claude search citations | Allowed |
+| PerplexityBot | Perplexity search | Allowed |
+| Applebot | Siri, Spotlight, Safari | Allowed |
+| GPTBot | OpenAI model training | Allowed |
+| ClaudeBot | Anthropic model training | Allowed |
+| Google-Extended | Gemini / Vertex training and grounding | Allowed |
+| Applebot-Extended | Apple Intelligence training | Allowed |
+| CCBot | Common Crawl | Allowed |
 
-**Training-only crawlers** (a licensing choice, not a visibility lever)
+No change needed.
 
-| Crawler | Governs | Status |
-|---|---|---|
-| GPTBot | OpenAI model training | Allowed, 200 |
-| ClaudeBot | Anthropic model training | Allowed, 200 |
-| Google-Extended | Gemini / Vertex training and grounding (not Google Search) | Allowed (wildcard) |
-| Applebot-Extended | Apple Intelligence training opt-out | Allowed (wildcard) |
-| CCBot | Common Crawl | Allowed (wildcard) |
+## 5. llms.txt
 
-No change needed. If you ever want to opt out of training, block `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended` and `Applebot-Extended` only; that does not affect search citations.
+Present, well formed. No score weight: Google says it neither helps nor hurts.
 
-## 4. llms.txt status
+## 6. Brand mentions
 
-Present at `/llms.txt` (11.4 KB): company facts, what Zenith does not do, every service, CPT and denial-code page, all articles, a "How to cite" line, and crawler notes. Well formed.
+| Surface | Found |
+|---|---|
+| Wikipedia | No (not expected; do not create one) |
+| Reddit | None found |
+| YouTube | None found |
+| LinkedIn | Company page exists (in `sameAs`); not surfaced by search, activity not checked |
+| Facebook, Instagram | Pages exist (in `sameAs`) |
+| Web search for the brand | No result for thezcs.com |
 
-Weight in score: zero. Google states `llms.txt` does not help or hurt Search visibility, and no major AI provider has confirmed using it. Keep it (it costs nothing), but do not spend more effort on it.
+**Name collision (new finding).** Search returns a UK healthcare staffing firm called "Zenith Care Solutions" at `zenithcaresolutions.com` (as described in the search result; site not opened by this audit), plus similarly named US billing firms (Zenith Assistance, ZenithMedCare, Zenith Healthcare Solutions). An AI answer about "Zenith Care Solutions" can easily describe the wrong company. CLAUDE.md already notes the name is a working name with "Zenith Health Partners" under consideration: decide before investing in off-site mentions. If keeping the name, always pair it with "thezcs.com" and "US care management and billing".
 
-## 5. Brand mention analysis
+## 7. Citability
 
-| Surface | Found | Notes |
-|---|---|---|
-| Wikipedia / Wikidata | No | Not expected yet; notability bar not met. Do not create one. |
-| Reddit | No | Biggest gap for Perplexity and ChatGPT. |
-| YouTube | No | Strongest third-party correlate of AI citation (Ahrefs, Dec 2025). |
-| LinkedIn | Company page exists (in `sameAs`) | Activity level not checked. |
-| Facebook, Instagram | Pages exist (in `sameAs`) | Low weight for B2B. |
-| Web search for "Zenith Care Solutions" + CCM | No matches | Results surface "Zenith Technology Solutions (ZTS)", a value-based-care vendor. Name collision risk. |
-| Web search for "thezcs.com" | No matches | Only unrelated ZCS domains. |
+Strong: the rate table; `/resources/cpt-99490-2026` and `/resources/how-ccm-billing-works` short answers; CPT "at a glance" tables.
 
-The brand is invisible off-site today. AI systems resolve "Zenith" toward other entities, so every mention should pair the full name with the domain and the service ("Zenith Care Solutions, thezcs.com, outsourced CCM staffing").
+Articles without a "short answer" block (12): `ccm-vs-rpm-vs-pcm`, `cpt-99439-vs-99490`, `ccm-consent-requirements`, `ccm-time-tracking-requirements`, `transitional-care-management-guide`, `rpm-setup-guide`, `reduce-claim-denials`, `medical-billing-outsourcing-guide`, `provider-credentialing-guide`, `virtual-medical-staffing-benefits`, `hipaa-checklist-outsourced-ccm`, `in-house-vs-outsourced-ccm`. Some may open with a direct answer without the label; check each before editing.
 
-## 6. Passage-level citability
+## 8. Server-side rendering and technical
 
-Strong, extractable passages already live:
+- 97/97 return 200 with full text (505 to 2,592 visible words, median 845). No `noindex`, no duplicate titles or descriptions, no invalid JSON-LD.
+- One broken schema link: `/roi-calculator` has a `Service` node pointing at `#webpage`, but the page emits no `WebPage` node.
+- One title over 60 characters: `/resources/ccm-eligibility-screening-questionnaire`.
 
-- **`/resources/cpt-99490-2026`**: opens with "The short answer: CPT 99490 pays a practice for at least 20 minutes a month..." then a 6-row code table. This is the model pattern for the whole site.
-- **`/services/care-management/cpt-codes/99490`**: "CPT 99490 at a glance" table with time threshold, who performs it, frequency, approx. 2026 rate (~$66, matching the $66.13 national non-facility rate reported for CY2026).
-- **`/services/chronic-care-management`**: lead sentence "CCM is a Medicare program for patients living with two or more chronic conditions expected to last twelve months or longer." Clean definition.
-- **`/resources/how-ccm-billing-works`**: "CCM billing refers to the process of claiming reimbursement from Medicare..." under a question H2.
-- **Home**: "$13,200 / month, 200 enrolled patients × $66 base-code reimbursement", qualified as "Representative example... Actual results vary." Unique, quotable, correctly hedged.
+## 9. Top 5 changes now
 
-Weak spots are listed in section 10.
+1. **Decide the brand name question** (section 6).
+2. **Build off-site presence:** founder LinkedIn posts built on the rate table, 3 to 5 short YouTube explainers, disclosed answers on r/medicalbilling, Crunchbase and directory listings; add each profile to `Organization.sameAs`.
+3. **Add short answers to the articles in section 7**, starting with `ccm-vs-rpm-vs-pcm` and `cpt-99439-vs-99490`. Needs clinical review.
+4. **Give non-Medicare articles their own sources.** No article sets `sources`, so `medical-billing-outsourcing-guide`, `provider-credentialing-guide`, `reduce-claim-denials` and `virtual-medical-staffing-benefits` cite the Medicare fee schedule rule, which does not support their claims.
+5. **Fix the `/roi-calculator` WebPage node** (add `webPageLd`, a few lines).
 
-## 7. Server-side rendering check
+## 10. Schema
 
-- All 11 sampled pages return full body text in raw HTML: 655 to 2,231 words of visible text, all headings, tables and FAQ answers. No content depends on JavaScript.
-- Page weight: 580 to 710 KB of HTML each, of which 380 to 450 KB is inline script (the Next.js RSC payload repeating the page content). Well under crawler fetch limits, but it is about 3x the text crawlers need and slows non-Google fetchers.
-- About 100 words of mega-menu text precede the H1 on every page. Content sits inside `<main>`, so parsers that respect landmarks skip it.
+| Change | Priority |
+|---|---|
+| `WebPage` node on `/roi-calculator` | High (broken reference) |
+| LinkedIn `sameAs` for each founder, once URLs are provided | Medium |
+| `Dataset` markup for the rate table | Low |
+| Keep `Article.author` as Organization: the company drafts, the PharmD reviews | No change |
 
-No action required for AI access. HTML weight is a performance item, not a GEO blocker.
+## 11. Content reformatting
 
-## 8. Top 5 highest-impact changes
+- Care management service pages: add an "at a glance" table under the lead (who qualifies, minimum time, main code, 2026 rate, who bills).
+- Add one flow diagram to the CCM billing guide.
+- Optional CSV download for the rate table.
 
-1. **Restore the Person nodes the schema graph points to (bug, small fix).**
-   Every article's `WebPage.reviewedBy` and the `Organization.founder` array reference `https://thezcs.com/about#mu` and `#fa`, but no page emits a Person with those `@id`s. They were removed in commit `a5c442a` ("replace founder profiles with company message"); `personLd()` in [web/lib/seo.tsx:357](web/lib/seo.tsx:357) now has no callers. Result: the PharmD reviewer, the strongest E-E-A-T signal on the site, is invisible to parsers. Fix: emit `personLd({ id: personId("MU"), name: "Muhammad Usman", jobTitle: "Co-founder", hasCredential: ["Doctor of Pharmacy (PharmD)"], sameAs: [LinkedIn URL], ... })` on `/about` (and the Furqan node), or inline the reviewer node on article pages.
+## Not checked
 
-2. **Build off-site entity presence (highest long-term lever).**
-   - Founder LinkedIn posts that quote site data (CPT rate tables, the 200-patient math) with a link.
-   - Answer CCM and billing questions on r/medicalbilling and r/healthIT under a disclosed founder account, linking only when it answers the question.
-   - 3 to 5 short YouTube explainers ("CPT 99490 in 90 seconds", "CCM vs RPM vs PCM") linking to the matching page; add the channel to `sameAs`.
-   - Listings on Crunchbase and healthcare-outsourcing directories (Clutch, G2 services category). Add each profile URL to `Organization.sameAs`.
-   - Do not create a Google Business Profile on the virtual Sheridan address; virtual offices are not eligible.
-
-3. **Replace hub-page sources with specific primary documents.**
-   Every page cites the same two hub URLs (`cms.gov/.../fee-schedules/physician` and the MLN products index). Link the exact documents instead, for example the CY2026 PFS final rule in the Federal Register (90 FR, 2025-11-05) and the CMS CY2026 PFS final rule summary (MLN MM14315), plus the MLN Chronic Care Management booklet for CCM rules. Specific citations raise trust for both raters and AI answer engines.
-
-4. **Publish one original data asset.**
-   A "2026 Care Management Reimbursement Table" page: every CCM, PCM, RPM, RTM and TCM code with national non-facility rate, time threshold, who performs it, and same-month conflicts, with a dated source line per row and a downloadable CSV. This is the kind of page other sites cite, which is what earns "Highly Cited" style signals. Verify each rate against the CMS PFS lookup tool before publishing (the home calculator lists 99439 at $46; confirm it).
-
-5. **Name a Person author on articles.**
-   `Article.author` is the Organization. Keep the Organization as publisher, but set `author` (or keep `reviewedBy` on WebPage and add `author` as a Person) once fix 1 exists, so each article ties to a credentialed human. Who/How/Why test: the page shows who reviewed it; the schema should agree.
-
-## 9. Schema recommendations
-
-Current graph (good): `Organization` with `@id`, `legalName`, `logo` (resolves 200), `knowsAbout`, `contactPoint`, `sameAs`; `WebSite`; `WebPage` glue node per URL with `about`, `mainEntity`, `reviewedBy`, `datePublished`, `dateModified`, `lastReviewed`; `Service` with `MedicalAudience` and `areaServed`; `Article`; `BreadcrumbList`; `FAQPage`.
-
-| Change | Where | Priority |
-|---|---|---|
-| Emit `Person` for `#mu` and `#fa` with `hasCredential`, `jobTitle`, `worksFor`, `sameAs` (LinkedIn) | `/about` via existing `personLd()` | High (fixes dangling refs) |
-| `Article.author` to Person `@id` | `app/resources/[slug]/page.tsx` | Medium |
-| Add YouTube, Crunchbase, directory URLs to `Organization.sameAs` as they go live | `web/lib/seo.tsx` | Medium |
-| `Dataset` schema on the reimbursement table page (fix 4) | new page | Medium |
-| `FAQPage` on commercial pages | many | Low: no rich result for a commercial site, but harmless and machine-readable. Leave it. |
-
-## 10. Content reformatting suggestions
-
-1. **`/resources/how-ccm-billing-works` lead.** It opens with a sales claim ("adds a monthly recurring revenue stream to any practice...") before the definition. Use the 99490 article pattern: a 2 to 3 sentence "The short answer:" block first (what CCM billing is, the base code, the 20-minute floor, who bills), then the five steps.
-2. **Service page H1s.** "Chronic Care Management that turns chronic patients into revenue." is a slogan. Keep it if design needs it, but add the CPT-page style "at a glance" table (codes billed, time per month, patient criteria, who bills, approx. 2026 rate) right under the lead paragraph on each `/services/*` care-management page.
-3. **Article "Sources" sections.** Turn each source into a one-line claim + link ("2026 national rate for 99490: CY2026 PFS final rule, Federal Register, 2025-11-05"), so each fact carries its own attribution.
-4. **`/about`.** Since the founder profiles came out, the page has no named people. Add a short "Who reviews our content" block (name, PharmD, role, LinkedIn) that the Person schema can describe.
-5. **Add a diagram per pillar article.** One simple SVG flow (eligibility > consent > care plan > time log > claim) on the CCM billing guide and the CCM vs RPM vs PCM comparison gives AI multimodal surfaces something to show.
-
----
-
-## What was not checked
-
-- Actual AI citations (no DataForSEO or SE Ranking run), Google Search Console or Bing Webmaster index coverage, LinkedIn page activity.
-- Only 11 of 97 URLs were parsed; the rest share the same templates.
+Actual AI citations, Google Search Console and Bing index coverage, Core Web Vitals, LinkedIn activity.
 
 ## Sources (web searches, 2026-11-30)
 
-- [CY2026 PFS final rule, Federal Register (govinfo)](https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm)
-- [CMS MM14315: CY2026 PFS final rule summary](https://www.cms.gov/files/document/mm14315-medicare-physician-fee-schedule-final-rule-summary-cy-2026.pdf)
-- [Health Recovery Solutions: 2026 RPM and CCM reimbursement updates](https://www.healthrecoverysolutions.com/blog/2026-rpm-and-ccm-reimbursement-codes-and-payment-updates)
-- [Mindbowser: 2026 CCM codes guide](https://www.mindbowser.com/ccm-codes-cpt-variants-guide/)
-- Brand searches for "Zenith Care Solutions" chronic care management and "thezcs.com" returned no pages about Zenith Care Solutions.
+- [zenithcaresolutions.com (UK firm)](https://zenithcaresolutions.com/)
+- [Zenith Assistance](https://zenithassistance.com/)
+- [ZenithMedCare](https://zenithmedcare.com/services)
+- [Zenith Healthcare Solutions](https://www.zenithhealthcaresolutions.com/services/provider-credentialing-contract-management/)
