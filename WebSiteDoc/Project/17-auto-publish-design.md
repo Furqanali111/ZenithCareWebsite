@@ -35,7 +35,7 @@ A is Claude's pick, because Furqan described outcomes rather than method.
 ## Design
 
 ### 1. Article editor (`app/keystatic/branch-guard.tsx`, new `app/api/publish/route.ts`)
-- Opening the editor on `develop` moves the person to their own branch, `feature/content-<login>`, created or fast-forwarded from develop by the server with their own GitHub token.
+- Opening the editor on `develop` moves the person to their own branch, `feature/content-<login>`, created from develop, fast-forwarded, or with develop merged in when it holds unpublished edits, by the server with their own GitHub token.
 - The pill shows: "Saved changes are private" with **Publish**; "Publishing"; "Published, live in a few minutes" with **Reload**; or the failure reason.
 - Save is blocked while a publish runs. Other branches keep today's pill, for developers.
 - The route accepts same-origin requests from repo writers only.

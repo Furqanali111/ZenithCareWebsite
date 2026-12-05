@@ -76,10 +76,23 @@ export async function branchAt(token: string, branch: string): Promise<BranchAt 
   return { sha: d.base_commit.sha, date: d.base_commit.commit.committer.date, ahead: d.behind_by, behind: d.ahead_by };
 }
 
-/** Creates the branch from develop, or moves it up to develop when it holds nothing of its own. Never forced. */
+/**
+ * Creates the branch from develop, or brings it up to develop: moved when it holds nothing of its own, develop merged
+ * in when it holds unpublished edits. Never forced.
+ */
 export async function ensureBranch(token: string, branch: string, at: BranchAt | null): Promise<{ sha: string; ahead: number }> {
-  if (at && (at.ahead || !at.behind)) return at;
-  const base = String((must(await gh(token, "GET", `/repos/${REPO}/git/ref/heads/${BASE}`), "read the live site") as { object: { sha: string } }).object.sha);
+  if (at && !at.behind) return at;
+  if (at?.ahead) {
+    // Not while publishing (a new head restarts it), nor over a failed publish (its reason is shown only at this head,
+    // see branchState). The merge commit is squashed away on publish.
+    const last = await pulls(token, branch, "all");
+    const pr = last.ok ? (last.data as unknown as { state: string; merged_at: string | null; head: { sha: string } }[])[0] : undefined;
+    if (!last.ok || pr?.state === "open" || (pr && !pr.merged_at && pr.head.sha === at.sha)) return at;
+    const merged = await gh(token, "POST", `/repos/${REPO}/merges`, { base: branch, head: BASE, commit_message: `chore(content): bring in ${BASE}` });
+    // 409: an edit and develop changed the same lines. Left as it is; publishing then reports the conflict.
+    return { sha: merged.status === 201 ? String(merged.data.sha) : at.sha, ahead: at.ahead };
+  }
+  const base = await liveSha(token);
   if (!at) {
     const made = await gh(token, "POST", `/repos/${REPO}/git/refs`, { ref: `refs/heads/${branch}`, sha: base });
     // 422: a second tab made it first. A later step that writes to it fails cleanly if it is not where expected.
@@ -89,6 +102,14 @@ export async function ensureBranch(token: string, branch: string, at: BranchAt |
   // Refused when a save moved it meanwhile: it is then left as it is, which is not an error.
   const moved = await gh(token, "PATCH", `/repos/${REPO}/git/refs/heads/${branch}`, { sha: base, force: false });
   return { sha: moved.ok ? base : at.sha, ahead: 0 };
+}
+
+const liveSha = async (token: string) =>
+  String((must(await gh(token, "GET", `/repos/${REPO}/git/ref/heads/${BASE}`), "read the live site") as { object: { sha: string } }).object.sha);
+
+/** Points the person's own branch at develop, throwing away their unpublished edits. Only on their explicit confirm. */
+export async function resetBranch(token: string, branch: string) {
+  must(await gh(token, "PATCH", `/repos/${REPO}/git/refs/heads/${branch}`, { sha: await liveSha(token), force: true }), "reset your copy");
 }
 
 export type FileChange = { file: string; change: (current: string) => string };

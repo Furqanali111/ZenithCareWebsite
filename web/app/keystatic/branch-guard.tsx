@@ -29,8 +29,8 @@ const writeButton = (t: EventTarget | null) => {
   return !!b && WRITES.includes(b.textContent?.trim().toLowerCase() ?? "");
 };
 
-type Answer = PublishState & { branch: string };
-async function api(action?: "open" | "publish") {
+type Answer = PublishState & { branch: string; moved?: boolean };
+async function api(action?: "open" | "publish" | "reset") {
   const r = await fetch("/api/publish", action ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) } : { cache: "no-store" });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(body.error || "Something went wrong. Try again in a few minutes."), { status: r.status });
@@ -72,7 +72,8 @@ const btn = {
 // the last field scroll clear of the pill, on phones only: on a wide screen the pill sits in the corner and the gap looked like an empty band.
 const css = `@media (max-width:640px){#keystatic-main-panel form{padding-bottom:72px}}.zc-guard a,.zc-guard button{min-height:44px;display:inline-flex;align-items:center}.zc-guard a:focus-visible,.zc-guard button:focus-visible{outline:3px solid #fff;outline-offset:2px}.zc-guard button:disabled{opacity:.7;cursor:wait}`;
 
-function Popup({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+// With an action it is a confirm: Cancel gets the first focus, so Enter never discards by accident.
+function Popup({ label, onClose, action, children }: { label: string; onClose: () => void; action?: { label: string; run: () => void }; children: ReactNode }) {
   const ok = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
@@ -90,10 +91,11 @@ function Popup({ label, onClose, children }: { label: string; onClose: () => voi
       style={{ position: "fixed", inset: 0, zIndex: 2147483001, display: "grid", placeItems: "center", background: "rgba(0,0,0,.55)" }}
       onClick={onClose}
       onKeyDown={(e) => {
-        // The only focusable thing is Got it, so Tab stays on it.
+        // Tab cycles through the popup's own buttons only.
         if (e.key === "Tab") {
           e.preventDefault();
-          ok.current?.focus();
+          const all = [...e.currentTarget.querySelectorAll("button")];
+          all[(all.indexOf(document.activeElement as HTMLButtonElement) + 1) % all.length]?.focus();
         }
       }}
     >
@@ -102,9 +104,14 @@ function Popup({ label, onClose, children }: { label: string; onClose: () => voi
         onClick={(e) => e.stopPropagation()}
       >
         {children}
-        <p style={{ margin: "20px 0 0", textAlign: "right" }}>
+        <p style={{ margin: "20px 0 0", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8 }}>
+          {action ? (
+            <button type="button" style={{ ...btn, background: "#c92a2a" }} onClick={action.run}>
+              {action.label}
+            </button>
+          ) : null}
           <button ref={ok} type="button" style={btn} onClick={onClose}>
-            Got it
+            {action ? "Cancel" : "Got it"}
           </button>
         </p>
       </div>
@@ -120,6 +127,7 @@ export default function BranchGuard() {
   const [openError, setOpenError] = useState<string | null>(null);
   const [pub, setPub] = useState<Pub>({ answer: null, saw: false, note: null, sticky: false });
   const [busy, setBusy] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const shared = branch !== null && SHARED.includes(branch);
   const candidate = branch?.startsWith(OWN) ? branch : null;
   const own = pub.answer !== null && pub.answer.branch === branch;
@@ -159,7 +167,10 @@ export default function BranchGuard() {
           e.stopPropagation();
         }
       }
-      if (e.key === "Escape") setPopup(false);
+      if (e.key === "Escape") {
+        setPopup(false);
+        setConfirmReset(false);
+      }
     };
     document.addEventListener("click", onClick, true);
     document.addEventListener("keydown", onKey, true);
@@ -171,7 +182,7 @@ export default function BranchGuard() {
     };
   }, []);
 
-  // On a shared branch, move the editor to the person's own branch, once per visit.
+  // On a shared branch, move the editor to the person's own branch, once per visit (open also brings it up to develop).
   const opened = useRef(false);
   useEffect(() => {
     if (!shared || opened.current) return;
@@ -187,6 +198,16 @@ export default function BranchGuard() {
       (e: Error) => setOpenError(e.message),
     );
   }, [shared]);
+
+  // Opened straight on the person's own branch: bring it up to develop once, and reload so Keystatic sees the new files.
+  useEffect(() => {
+    if (!own || opened.current) return;
+    opened.current = true;
+    api("open").then(
+      (a) => a.moved && a.branch === branchOf(window.location.pathname) && window.location.reload(),
+      () => {}, // stays behind develop; publishing still merges develop in before building
+    );
+  }, [own]);
 
   // On a feature/content-* branch, ask every 15 seconds while the tab is visible; back off on errors.
   useEffect(() => {
@@ -255,6 +276,18 @@ export default function BranchGuard() {
     }
   };
 
+  const reset = async () => {
+    setConfirmReset(false);
+    setBusy(true);
+    try {
+      await api("reset");
+      window.location.reload(); // Keystatic only reads the branch's files on load
+    } catch (e) {
+      setPub((p) => ({ ...p, note: (e as Error).message, sticky: true }));
+      setBusy(false);
+    }
+  };
+
   if (!branch) return null;
 
   const closePopup = () => setPopup(false);
@@ -289,7 +322,21 @@ export default function BranchGuard() {
               {v.button}
             </button>
           ) : null}
+          {own && (pub.answer!.kind === "ready" || pub.answer!.kind === "failed") ? (
+            <button type="button" style={{ ...btn, background: "transparent", boxShadow: "inset 0 0 0 1px #8a94a6" }} disabled={busy} onClick={() => setConfirmReset(true)}>
+              Reset to live site
+            </button>
+          ) : null}
         </div>
+        {confirmReset ? (
+          <Popup label="Reset to the live site?" onClose={() => setConfirmReset(false)} action={{ label: "Discard and reset", run: reset }}>
+            <p style={{ margin: 0, font: "600 17px system-ui, sans-serif" }}>Reset to the live site?</p>
+            <p style={{ margin: "12px 0 0" }}>
+              This throws away every change you made and saved here that is not published yet. Your copy goes back to the content that is live on the site
+              now. It cannot be undone.
+            </p>
+          </Popup>
+        ) : null}
         {popup ? (
           <Popup label="Publishing" onClose={closePopup}>
             <p style={{ margin: 0 }}>Publishing. You can save again in a few minutes.</p>
