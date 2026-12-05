@@ -86,7 +86,7 @@ Reasons, exact text: check, its output; conflict, "Someone else changed the same
 - `type PublishState = { kind: "clean" | "ready" | "publishing" | "published" } | { kind: "failed" | "stuck"; reason: string }`
 - `publishState({ pr, ahead, headSha, comments, now }): PublishState`
 - `failureReason(comments, headSha): string | null`, trusting only `github-actions[bot]` and a matching sha.
-- `GET /api/publish`: state. `POST {action:"open"}`: `{branch}`, created or fast-forwarded, never forced. `POST {action:"publish"}`: state. 401 not signed in, 403 other origin or not a writer, 409 nothing to publish.
+- `GET /api/publish`: state. `POST {action:"open"}`: `{branch, moved}`, created, fast-forwarded or with develop merged in, never forced. `POST {action:"publish"}`: state. 401 not signed in, 403 other origin or not a writer, 409 nothing to publish.
 - `PendingPr` gains `failed?: string`.
 
 - [ ] Failing tests. Open PR: publishing; open for 16 minutes: stuck. Closed unmerged at the same sha with a bot comment: failed with its reason; after a new save: ready. Merged 5 minutes ago with ahead 0: published; 11 minutes ago: clean. Merged with ahead 1: ready. Same comment by another user, or for another sha: ignored.
