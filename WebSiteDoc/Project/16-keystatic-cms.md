@@ -31,6 +31,9 @@ For the SEO team. You never need to know about branches or pull requests.
 1. Open `/keystatic` and sign in with GitHub. If the address shows `develop`, the editor moves you to your own private copy of the site by itself. The address then ends in `feature/content-<your github name>`. This is normal.
 2. Edit and press **Save** as often as you like. Saving keeps your work private. Nothing is live.
 3. Press **Publish** (bottom right) when you want your changes live. The site checks them, builds, and goes live a few minutes later. The time is not measured; the job time limits add up to 15 minutes.
+4. Want to start over? Press **Reset to live site** (next to Publish). A popup asks first. It throws away every saved change that is not published yet and puts your copy back to what is live. It cannot be undone. Not available while publishing.
+
+Your copy keeps up with the live site by itself: each time you open the editor it takes in what others published since, and keeps your own saved changes.
 
 What the pill at the bottom right says:
 
@@ -58,9 +61,10 @@ If you are not signed in, or the sign-in expired, the pill says so: open `/keyst
 
 Developers (not for the SEO team):
 
-- `web/app/keystatic/branch-guard.tsx` (production only) does the open flow: on `/keystatic/branch/develop`, `deployment-branch` or `main` it calls `POST /api/publish {action:"open"}`, replaces the branch in the address with `feature/content-<login>` and sends a `popstate` so Keystatic's router loads it. If that fails, an amber warning stays and Save, Create and Delete are stopped with a popup.
+- `web/app/keystatic/branch-guard.tsx` (production only) does the open flow: on `/keystatic/branch/develop`, `deployment-branch` or `main` it calls `POST /api/publish {action:"open"}`, replaces the branch in the address with `feature/content-<login>` and sends a `popstate` so Keystatic's router loads it. Opened straight on the person's own branch, it calls `open` once too and reloads if the branch moved. `open` brings the branch up to `develop` every time: moved when it holds nothing of its own, `develop` merged in (GitHub merge API) when it holds unpublished edits, skipped while a publish PR is open, over a failed publish (its reason stays shown) or on a conflict. The merge commit is squashed away on publish. If that fails, an amber warning stays and Save, Create and Delete are stopped with a popup.
 - The pill polls `GET /api/publish` every 15 seconds (paused while the tab is hidden). The route (`web/app/api/publish/route.ts`) uses the person's own GitHub token from Keystatic's cookie, accepts same-origin JSON only, and needs push rights on the repo. The branch name is built on the server from the login, lower case.
 - Publish opens a PR from `feature/content-<login>` into `develop`. `.github/workflows/publish-content.yml` then checks, builds, squash-merges and deploys it (see `17-auto-publish-design.md`). It force-updates the branch onto the new `develop` afterwards, so later saves are kept. Failures are a PR comment from `github-actions[bot]` starting `<!-- publish-failed:<sha> -->`; the PR is closed, and Publish again opens a new one.
+- **Reset to live site** shows on `ready` and `failed`. After a confirm popup it calls `POST /api/publish {action:"reset"}`, which force-points the branch at `develop` (refused with 409 while a publish PR is open), then reloads the editor.
 - Re-running a finished run with "Re-run all jobs" ends quietly with no message. To retry, press Publish again (new PR) or reopen the PR.
 - On any other branch (a developer's own) the pill is the old one: "Create pull request" or "PR #N is open". Keystatic's own branch menu stays visible and is not hidden.
 - Real guard on `develop` is GitHub branch protection. The popup is only a reminder.
