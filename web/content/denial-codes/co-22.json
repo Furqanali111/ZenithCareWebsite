@@ -1,6 +1,6 @@
 {
   "code": "CO-22",
-  "shortTitle": "CO-22 Other payer primary",
+  "shortTitle": "Other payer primary",
   "metaDescription": "CO-22 denial explained: the care may be covered by another payer under coordination of benefits. How to verify coverage order and rebill the right payer.",
   "summary": "The payer believes another insurer should pay first under coordination of benefits.",
   "remit": "X12 defines this reason as care that may be covered by another payer under coordination of benefits.",
