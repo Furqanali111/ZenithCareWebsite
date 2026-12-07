@@ -1,6 +1,6 @@
 {
   "code": "CO-197",
-  "shortTitle": "CO-197 No authorization",
+  "shortTitle": "Authorization missing",
   "metaDescription": "CO-197 denial explained: precertification, authorization or notification was absent. How to request a retro authorization, appeal, and prevent it up front.",
   "summary": "The payer denied the claim because a required prior authorization or notification was not obtained.",
   "remit": "X12 defines this reason as precertification, authorization, notification or pre-treatment approval being absent.",
