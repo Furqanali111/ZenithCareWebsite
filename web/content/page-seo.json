@@ -192,8 +192,8 @@
     },
     {
       "path": "/services/care-management",
-      "title": "Care Management Programs",
-      "description": "CCM, PCM, RPM, RTM and TCM services for U.S. physician practices. Monthly clinical coordination inside your EHR; you stay the billing provider.",
+      "title": "Care Management Programs | ZCS",
+      "description": "Care management programs: CCM, PCM, RPM, RTM, and TCM services for U.S. physician practices, with monthly clinical coordination inside your EHR, from ZCS.",
       "noindex": false,
       "focusKeyword": "care management programs",
       "keywordSynonyms": [],
@@ -203,7 +203,7 @@
     {
       "path": "/services/care-management/cpt-codes",
       "title": "Care Management CPT Codes Guide",
-      "description": "Plain-English guide to the Medicare CPT codes behind CCM, PCM, RPM, RTM and TCM: time thresholds, documentation, 2026 rates and common billing mistakes.",
+      "description": "Care management CPT codes: a plain-English guide to the Medicare CPT codes behind CCM, PCM, RPM, RTM, and TCM, with time thresholds and 2026 rates.",
       "noindex": false,
       "focusKeyword": "care management cpt codes",
       "keywordSynonyms": [],
@@ -213,7 +213,7 @@
     {
       "path": "/services/revenue-cycle-management",
       "title": "Revenue Cycle Management Services",
-      "description": "Medical billing, coding, credentialing and AR follow-up services for U.S. physician practices. Inside your PM system, more claims collected.",
+      "description": "Revenue cycle management services for U.S. practices. Medical billing, coding, credentialing, and AR follow-up inside your PM system. More claims collected.",
       "noindex": false,
       "focusKeyword": "revenue cycle management services",
       "keywordSynonyms": [],
@@ -233,7 +233,7 @@
     {
       "path": "/services/virtual-staffing",
       "title": "Virtual Medical Staffing Services",
-      "description": "Remote medical scribes, schedulers, receptionists, coordinators and virtual assistants for U.S. physician practices. Inside your systems under a BAA.",
+      "description": "Virtual medical staffing for U.S. physician practices. Scribes, schedulers, receptionists, coordinators, and assistants inside your systems, under a BAA.",
       "noindex": false,
       "focusKeyword": "virtual medical staffing",
       "keywordSynonyms": [],
