@@ -1,9 +1,10 @@
 {
-  "remit": "X12 defines this reason as a benefit that is included in the payment or allowance for another service or procedure that has already been adjudicated. The 835 may include a Healthcare Policy Identification Segment (loop 2110, REF) pointing to the payer policy.",
   "code": "CO-97",
-  "shortTitle": "Bundled service",
+  "shortTitle": "CO-97 Bundled service",
   "metaDescription": "CO-97 denial explained: the payment is included in the allowance for another service. How bundling edits work, when a modifier helps, and prevention tips.",
   "summary": "The payer says this service is already included in the payment for another service billed the same day.",
+  "remit": "X12 defines this reason as a benefit that is included in the payment or allowance for another service or procedure that has already been adjudicated. The 835 may include a Healthcare Policy Identification Segment (loop 2110, REF) pointing to the payer policy.",
+  "routine": false,
   "causes": [
     "A bundling edit treats the two services as one",
     "A separate, distinct service was billed without the modifier that shows it",
@@ -23,6 +24,7 @@
     "co-45",
     "co-18"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "Can a modifier always override CO-97?",
