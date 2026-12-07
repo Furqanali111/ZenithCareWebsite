@@ -1,9 +1,10 @@
 {
-  "remit": "X12 defines this reason as care that may be covered by another payer under coordination of benefits.",
   "code": "CO-22",
-  "shortTitle": "Other payer primary",
+  "shortTitle": "CO-22 Other payer primary",
   "metaDescription": "CO-22 denial explained: the care may be covered by another payer under coordination of benefits. How to verify coverage order and rebill the right payer.",
   "summary": "The payer believes another insurer should pay first under coordination of benefits.",
+  "remit": "X12 defines this reason as care that may be covered by another payer under coordination of benefits.",
+  "routine": false,
   "causes": [
     "The patient has more than one plan and the order on file is wrong",
     "The patient's other coverage changed and was not updated",
@@ -23,6 +24,7 @@
     "co-109",
     "co-16"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "Who decides which payer is primary?",
