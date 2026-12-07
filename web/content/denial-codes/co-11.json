@@ -1,6 +1,6 @@
 {
   "code": "CO-11",
-  "shortTitle": "CO-11 Diagnosis mismatch",
+  "shortTitle": "Diagnosis mismatch",
   "metaDescription": "CO-11 denial explained: the diagnosis is inconsistent with the procedure billed. Common causes, how to fix the claim or appeal, and how to prevent it.",
   "summary": "The payer says the diagnosis code on the claim does not support the procedure billed.",
   "remit": "X12 defines this reason as a diagnosis that is inconsistent with the procedure. As with CO-4, the 835 may include a Healthcare Policy Identification Segment (loop 2110, REF) pointing to the payer policy behind the edit.",
