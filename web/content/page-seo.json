@@ -242,8 +242,8 @@
     },
     {
       "path": "/terms",
-      "title": "Terms of Service",
-      "description": "Terms of use for the Zenith Care Solutions website: access, permitted use, intellectual property, disclaimers and limits of liability. Please read before use.",
+      "title": "Terms of Service | Zenith Care",
+      "description": "Terms of service for the Zenith Care Solutions website: access, permitted use, intellectual property, disclaimers, and limits of liability. Read before use.",
       "noindex": false,
       "focusKeyword": "terms of service",
       "keywordSynonyms": [],
@@ -252,8 +252,8 @@
     },
     {
       "path": "/who-we-serve",
-      "title": "Who We Serve",
-      "description": "Zenith supports U.S. primary care, internal medicine and geriatric practices with remote care management, revenue cycle services and virtual staffing.",
+      "title": "Medical Practices We Serve | ZCS",
+      "description": "Medical practices we serve: Zenith supports U.S. primary care, internal medicine, and geriatric practices with remote care management and virtual staffing.",
       "noindex": false,
       "focusKeyword": "medical practices we serve",
       "keywordSynonyms": [],
