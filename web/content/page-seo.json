@@ -152,8 +152,8 @@
     },
     {
       "path": "/roi-calculator",
-      "title": "CCM ROI Calculator",
-      "description": "Estimate monthly CCM Medicare reimbursement for your practice based on panel size and enrollment rate. Runs client-side.",
+      "title": "CCM ROI Calculator for Practices",
+      "description": "CCM ROI calculator: estimate monthly CCM Medicare reimbursement for your practice based on panel size and enrollment rate. Runs client-side.",
       "noindex": false,
       "focusKeyword": "ccm roi calculator",
       "keywordSynonyms": [],
@@ -162,8 +162,8 @@
     },
     {
       "path": "/security",
-      "title": "Security and Data Protection",
-      "description": "How this website protects visitors, what data it collects (none that is PHI), and the regulatory status of Zenith Care Solutions.",
+      "title": "Website Security | Zenith Care",
+      "description": "Website security: how this website protects visitors, what data it collects (none that is PHI), and the regulatory status of Zenith Care Solutions. Read on.",
       "noindex": false,
       "focusKeyword": "website security",
       "keywordSynonyms": [],
@@ -172,8 +172,8 @@
     },
     {
       "path": "/service-delivery",
-      "title": "Service Delivery Policy",
-      "description": "When and how Zenith Care Solutions starts and delivers its services to your practice: onboarding steps, working hours, reporting cadence and support.",
+      "title": "Service Delivery Policy | ZCS",
+      "description": "Service delivery policy: when and how Zenith Care Solutions starts and delivers its services to your practice, onboarding steps, hours, and support. See how.",
       "noindex": false,
       "focusKeyword": "service delivery policy",
       "keywordSynonyms": [],
@@ -182,8 +182,8 @@
     },
     {
       "path": "/services",
-      "title": "Care, Billing & Staffing Services",
-      "description": "Care management, revenue cycle and virtual staffing for U.S. practices. CCM, RPM, billing, coding, scribes, schedulers and more.",
+      "title": "Care Management and Billing",
+      "description": "Care management and billing services for U.S. practices. CCM, RPM, billing, coding, scribes, schedulers, and virtual staffing, delivered by the ZCS team.",
       "noindex": false,
       "focusKeyword": "care management and billing services",
       "keywordSynonyms": [],
