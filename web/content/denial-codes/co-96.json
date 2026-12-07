@@ -1,9 +1,10 @@
 {
-  "remit": "X12 defines this reason as non-covered charges. X12 requires at least one remark code with it, and the 835 may include a Healthcare Policy Identification Segment (loop 2110, REF). The remark code is the main clue to why the charge is not covered.",
   "code": "CO-96",
-  "shortTitle": "Non-covered charge",
+  "shortTitle": "CO-96 Non-covered charge",
   "metaDescription": "CO-96 denial explained: the charge is not covered by the plan. How to read the remark code, check the benefit and decide between appeal and write-off.",
   "summary": "The payer says the service or charge is not a covered benefit under the patient's plan.",
+  "remit": "X12 defines this reason as non-covered charges. X12 requires at least one remark code with it, and the 835 may include a Healthcare Policy Identification Segment (loop 2110, REF). The remark code is the main clue to why the charge is not covered.",
+  "routine": false,
   "causes": [
     "The plan excludes the service",
     "The service is covered only under certain conditions that were not met",
@@ -23,6 +24,7 @@
     "co-197",
     "co-45"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "Is CO-96 different from CO-50?",
