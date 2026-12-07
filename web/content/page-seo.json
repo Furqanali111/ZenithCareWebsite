@@ -103,7 +103,7 @@
     {
       "path": "/how-it-works",
       "title": "How Remote Care Management Works",
-      "description": "What Zenith Care Solutions sells, who it serves, how a practice orders, how the work is delivered and how payment works.",
+      "description": "Remote care management: what Zenith Care Solutions sells, who it serves, how a practice orders, how the work is delivered, and how payment works. See the steps.",
       "noindex": false,
       "focusKeyword": "remote care management",
       "keywordSynonyms": [],
@@ -112,8 +112,8 @@
     },
     {
       "path": "/pricing",
-      "title": "Pricing and Billing Model",
-      "description": "How Zenith Care Solutions prices care management, revenue cycle management and virtual staffing, what is included, and how billing works.",
+      "title": "CCM Pricing and Billing Model",
+      "description": "CCM pricing: how Zenith Care Solutions prices care management, revenue cycle management, and virtual staffing, what is included, and how billing works.",
       "noindex": false,
       "focusKeyword": "ccm pricing",
       "keywordSynonyms": [],
@@ -122,8 +122,8 @@
     },
     {
       "path": "/privacy",
-      "title": "Privacy Policy",
-      "description": "How Zenith Care Solutions handles information collected through this website, what we collect, what we don't, and your rights.",
+      "title": "Privacy Policy | Zenith Care",
+      "description": "Privacy policy: how Zenith Care Solutions handles information collected through this website, what we collect, what we don't, and your rights. Learn more.",
       "noindex": false,
       "focusKeyword": "privacy policy",
       "keywordSynonyms": [],
@@ -133,7 +133,7 @@
     {
       "path": "/refund-policy",
       "title": "Refund and Cancellation Policy",
-      "description": "When a practice can cancel a Zenith Care Solutions service, how written notice works, and when a pro-rata refund is available for unused service time.",
+      "description": "Refund and cancellation policy: when a practice can cancel a Zenith Care Solutions service, how written notice works, and when a pro-rata refund is available.",
       "noindex": false,
       "focusKeyword": "refund and cancellation policy",
       "keywordSynonyms": [],
@@ -142,8 +142,8 @@
     },
     {
       "path": "/resources",
-      "title": "CCM, Billing & Staffing Guides",
-      "description": "Practical guides on Chronic Care Management, CPT billing, RPM, credentialing, claim denials and virtual medical staffing for U.S. physician practices.",
+      "title": "CCM Guides: Billing & Staffing",
+      "description": "CCM guides: practical guides on chronic care management, CPT billing, RPM, credentialing, claim denials, and virtual medical staffing for U.S. practices.",
       "noindex": false,
       "focusKeyword": "ccm guides",
       "keywordSynonyms": [],
