@@ -1,9 +1,10 @@
 {
-  "remit": "X12 defines this reason as a claim or service that lacks information or has a submission or billing error. X12 says it should not be used for claim attachments or other documentation, and that at least one remark code (an NCPDP reject reason code or a non-ALERT remittance advice remark code) must accompany it. That remark code tells you which piece of information is missing.",
   "code": "CO-16",
-  "shortTitle": "Missing information",
+  "shortTitle": "CO-16 Missing information",
   "metaDescription": "CO-16 denial explained: the claim lacks information or has a submission error. What the remark code tells you, how to correct and resubmit, and prevention.",
   "summary": "The claim is missing information or has a billing or submission error, so the payer could not process it.",
+  "remit": "X12 defines this reason as a claim or service that lacks information or has a submission or billing error. X12 says it should not be used for claim attachments or other documentation, and that at least one remark code (an NCPDP reject reason code or a non-ALERT remittance advice remark code) must accompany it. That remark code tells you which piece of information is missing.",
+  "routine": false,
   "causes": [
     "A required field is blank or wrong, such as an ID, date or provider number",
     "Patient demographics do not match the payer's records",
@@ -23,6 +24,7 @@
     "co-18",
     "co-109"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "Why does CO-16 always come with a second code?",
