@@ -1,6 +1,6 @@
 {
   "code": "CO-27",
-  "shortTitle": "CO-27 Coverage had ended",
+  "shortTitle": "Coverage had ended",
   "metaDescription": "CO-27 denial explained: expenses incurred after coverage terminated. How to check eligibility on the date of service, rebill the right payer and prevent it.",
   "summary": "The payer says the patient's coverage had ended before the date of service.",
   "remit": "X12 defines this reason as expenses incurred after coverage terminated.",
