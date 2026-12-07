@@ -1,9 +1,10 @@
 {
-  "remit": "X12 defines this reason as a claim or service not covered by this payer or contractor, with the instruction that you must send it to the correct payer or contractor.",
   "code": "CO-109",
-  "shortTitle": "Wrong payer",
+  "shortTitle": "CO-109 Wrong payer",
   "metaDescription": "CO-109 denial explained: the claim is not covered by this payer, send it to the correct one. How to find the right payer and resubmit before time runs out.",
   "summary": "The payer says the claim belongs to a different payer or contractor.",
+  "remit": "X12 defines this reason as a claim or service not covered by this payer or contractor, with the instruction that you must send it to the correct payer or contractor.",
+  "routine": false,
   "causes": [
     "The patient's plan changed to a different payer",
     "A managed care plan is responsible rather than the original program",
@@ -23,6 +24,7 @@
     "co-27",
     "co-29"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "How is CO-109 different from CO-22?",
