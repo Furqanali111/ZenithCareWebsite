@@ -12,8 +12,8 @@
     },
     {
       "path": "/about",
-      "title": "About Our Team and Service Model",
-      "description": "Zenith Care Solutions brings care management, revenue cycle support and virtual staffing to U.S. practices, coordinated within your existing workflow.",
+      "title": "About Zenith Care Solutions",
+      "description": "About Zenith Care Solutions: our team brings care management, revenue cycle support, and virtual staffing to U.S. practices within your existing workflow.",
       "noindex": false,
       "focusKeyword": "about zenith care solutions",
       "keywordSynonyms": [],
@@ -22,8 +22,8 @@
     },
     {
       "path": "/accessibility",
-      "title": "Accessibility Statement",
-      "description": "Zenith Care Solutions' commitment to WCAG 2.1 AA accessibility, what we do, how to report an issue, and how we handle third-party embeds.",
+      "title": "Accessibility Statement for ZCS",
+      "description": "Accessibility statement from Zenith Care Solutions: our commitment to WCAG 2.1 AA accessibility, how to report an issue, and how we handle third-party embeds.",
       "noindex": false,
       "focusKeyword": "accessibility statement",
       "keywordSynonyms": [],
