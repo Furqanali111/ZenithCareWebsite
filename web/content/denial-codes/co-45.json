@@ -1,7 +1,7 @@
 {
   "code": "CO-45",
   "shortTitle": "Above fee schedule",
-  "metaDescription": "CO-45 explained: the charge exceeds the fee schedule or contracted amount. Why this is usually a normal write-off, not a denial, and when to check it.",
+  "metaDescription": "CO-45 denial explained: the charge exceeds the fee schedule or contracted amount. Why this is usually a normal write-off, not a denial, and when to check it.",
   "summary": "The billed charge was higher than the payer's allowed amount, so the difference is written off as a contractual adjustment.",
   "routine": true,
   "causes": [
@@ -23,6 +23,7 @@
     "co-50",
     "co-96"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "Is CO-45 a denial?",

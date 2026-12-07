@@ -1,9 +1,10 @@
 {
-  "remit": "X12 defines this reason as an exact duplicate of a claim or service. X12 limits it to group code OA, except where state workers' compensation rules require CO, so check which group code your payer actually sent.",
   "code": "CO-18",
-  "shortTitle": "Duplicate claim",
+  "shortTitle": "CO-18 Duplicate claim",
   "metaDescription": "CO-18 denial explained: the payer sees an exact duplicate claim or service. How to check the original claim, what not to resubmit, and how to prevent it.",
   "summary": "The payer says this claim or service duplicates one it already received.",
+  "remit": "X12 defines this reason as an exact duplicate of a claim or service. X12 limits it to group code OA, except where state workers' compensation rules require CO, so check which group code your payer actually sent.",
+  "routine": false,
   "causes": [
     "The same claim was submitted twice, for example after a slow acknowledgement",
     "Staff resubmitted instead of checking the status of the first claim",
@@ -23,6 +24,7 @@
     "co-4",
     "co-109"
   ],
+  "extraSources": [],
   "faqs": [
     {
       "question": "Should I resubmit a CO-18 claim?",
