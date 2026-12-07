@@ -22,6 +22,7 @@ export function CalendlyEmbed({ heightPx = 720 }: { heightPx?: number }) {
   const [near, setNear] = useState(false);
   // Calendly sets third-party cookies, so the widget loads only after consent.
   const consent = useConsent();
+  const [bookingUrl, setBookingUrl] = useState(url);
 
   useEffect(() => {
     const el = holder.current;
@@ -29,6 +30,13 @@ export function CalendlyEmbed({ heightPx = 720 }: { heightPx?: number }) {
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          // Carry the page's utm_* tags into Calendly so every booking records
+          // its source, even for visitors who declined cookies (no GA for them).
+          const u = new URL(url);
+          new URLSearchParams(window.location.search).forEach((v, k) => {
+            if (k.startsWith("utm_")) u.searchParams.set(k, v);
+          });
+          setBookingUrl(u.toString());
           setNear(true);
           io.disconnect();
         }
@@ -37,7 +45,7 @@ export function CalendlyEmbed({ heightPx = 720 }: { heightPx?: number }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [url]);
 
   if (!url) return null;
 
@@ -47,7 +55,7 @@ export function CalendlyEmbed({ heightPx = 720 }: { heightPx?: number }) {
         <>
           <div
             className="calendly-inline-widget w-full rounded-xl overflow-hidden border border-border"
-            data-url={url}
+            data-url={bookingUrl}
             // No fixed min-width: the widget is fluid and fills its container.
             // A hard 320px min overflowed the padded column on a 320px viewport.
             style={{ height: `${heightPx}px` }}
@@ -63,7 +71,7 @@ export function CalendlyEmbed({ heightPx = 720 }: { heightPx?: number }) {
           style={{ height: `${heightPx}px` }}
         >
           <a
-            href={url}
+            href={bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2 hover:text-brand-ink"
