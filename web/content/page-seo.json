@@ -2,159 +2,263 @@
   "pages": [
     {
       "path": "/",
-      "title": "Outsourced CCM, Billing & Staffing",
+      "title": "Outsourced CCM, ",
       "description": "CCM, RPM, medical billing, coding, and virtual staffing for U.S. physician practices. HIPAA Business Associate. Your practice stays the billing provider.",
-      "focusKeyword": "outsourced ccm"
+      "noindex": false,
+      "focusKeyword": "outsourced ccm",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/about",
       "title": "About Our Team and Service Model",
       "description": "Zenith Care Solutions brings care management, revenue cycle support and virtual staffing to U.S. practices, coordinated within your existing workflow.",
-      "focusKeyword": "about zenith care solutions"
+      "noindex": false,
+      "focusKeyword": "about zenith care solutions",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/accessibility",
       "title": "Accessibility Statement",
       "description": "Zenith Care Solutions' commitment to WCAG 2.1 AA accessibility, what we do, how to report an issue, and how we handle third-party embeds.",
-      "focusKeyword": "accessibility statement"
+      "noindex": false,
+      "focusKeyword": "accessibility statement",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/complaints",
       "title": "Complaints and Disputes",
       "description": "How to report a problem with Zenith Care Solutions, who reviews it, and the steps and timelines we follow to resolve complaints and billing disputes.",
-      "focusKeyword": "complaints and disputes"
+      "noindex": false,
+      "focusKeyword": "complaints and disputes",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/contact",
       "title": "Book a Call or Contact Us",
       "description": "Reach us by WhatsApp, email, our contact form, or book a 15-minute call. Do not submit patient information through this site.",
-      "focusKeyword": "contact zenith care solutions"
+      "noindex": false,
+      "focusKeyword": "contact zenith care solutions",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/cookies",
       "title": "Cookie Policy",
       "description": "Which cookies Zenith Care Solutions uses on this website and why, plus how to accept, reject or change your cookie choice at any time.",
-      "focusKeyword": "cookie policy"
+      "noindex": false,
+      "focusKeyword": "cookie policy",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/data-request",
       "title": "Data Access and Deletion Requests",
       "description": "How to ask Zenith Care Solutions to access, correct or delete the personal information you gave us through this website.",
-      "focusKeyword": "data deletion request"
+      "noindex": false,
+      "focusKeyword": "data deletion request",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/faq",
       "title": "CCM, Billing & Staffing FAQ",
       "description": "Common questions about Chronic Care Management, Medicare billing, HIPAA posture, and working with Zenith Care Solutions.",
-      "focusKeyword": "ccm faq"
+      "noindex": false,
+      "focusKeyword": "ccm faq",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/hipaa-compliance",
       "title": "HIPAA Compliance",
       "description": "How Zenith operates as a HIPAA Business Associate: signed BAA with every client, work inside your EHR, encrypted communications only.",
-      "focusKeyword": "hipaa compliant ccm"
+      "noindex": false,
+      "focusKeyword": "hipaa compliant ccm",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/hipaa-statement",
       "title": "HIPAA Statement",
       "description": "Zenith Care Solutions' formal HIPAA Business Associate posture, BAAs, safeguards, Minimum Necessary, breach notification.",
-      "focusKeyword": "hipaa statement"
+      "noindex": false,
+      "focusKeyword": "hipaa statement",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/how-it-works",
       "title": "How Remote Care Management Works",
       "description": "What Zenith Care Solutions sells, who it serves, how a practice orders, how the work is delivered and how payment works.",
-      "focusKeyword": "remote care management"
+      "noindex": false,
+      "focusKeyword": "remote care management",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/pricing",
       "title": "Pricing and Billing Model",
       "description": "How Zenith Care Solutions prices care management, revenue cycle management and virtual staffing, what is included, and how billing works.",
-      "focusKeyword": "ccm pricing"
+      "noindex": false,
+      "focusKeyword": "ccm pricing",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/privacy",
       "title": "Privacy Policy",
       "description": "How Zenith Care Solutions handles information collected through this website, what we collect, what we don't, and your rights.",
-      "focusKeyword": "privacy policy"
+      "noindex": false,
+      "focusKeyword": "privacy policy",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/refund-policy",
       "title": "Refund and Cancellation Policy",
       "description": "When a practice can cancel a Zenith Care Solutions service, how written notice works, and when a pro-rata refund is available for unused service time.",
-      "focusKeyword": "refund and cancellation policy"
+      "noindex": false,
+      "focusKeyword": "refund and cancellation policy",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/resources",
       "title": "CCM, Billing & Staffing Guides",
       "description": "Practical guides on Chronic Care Management, CPT billing, RPM, credentialing, claim denials and virtual medical staffing for U.S. physician practices.",
-      "focusKeyword": "ccm guides"
+      "noindex": false,
+      "focusKeyword": "ccm guides",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/roi-calculator",
       "title": "CCM ROI Calculator",
       "description": "Estimate monthly CCM Medicare reimbursement for your practice based on panel size and enrollment rate. Runs client-side.",
-      "focusKeyword": "ccm roi calculator"
+      "noindex": false,
+      "focusKeyword": "ccm roi calculator",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/security",
       "title": "Security and Data Protection",
       "description": "How this website protects visitors, what data it collects (none that is PHI), and the regulatory status of Zenith Care Solutions.",
-      "focusKeyword": "website security"
+      "noindex": false,
+      "focusKeyword": "website security",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/service-delivery",
       "title": "Service Delivery Policy",
       "description": "When and how Zenith Care Solutions starts and delivers its services to your practice: onboarding steps, working hours, reporting cadence and support.",
-      "focusKeyword": "service delivery policy"
+      "noindex": false,
+      "focusKeyword": "service delivery policy",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/services",
       "title": "Care, Billing & Staffing Services",
       "description": "Care management, revenue cycle and virtual staffing for U.S. practices. CCM, RPM, billing, coding, scribes, schedulers and more.",
-      "focusKeyword": "care management and billing services"
+      "noindex": false,
+      "focusKeyword": "care management and billing services",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/services/care-management",
       "title": "Care Management Programs",
       "description": "CCM, PCM, RPM, RTM and TCM services for U.S. physician practices. Monthly clinical coordination inside your EHR; you stay the billing provider.",
-      "focusKeyword": "care management programs"
+      "noindex": false,
+      "focusKeyword": "care management programs",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/services/care-management/cpt-codes",
       "title": "Care Management CPT Codes Guide",
       "description": "Plain-English guide to the Medicare CPT codes behind CCM, PCM, RPM, RTM and TCM: time thresholds, documentation, 2026 rates and common billing mistakes.",
-      "focusKeyword": "care management cpt codes"
+      "noindex": false,
+      "focusKeyword": "care management cpt codes",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/services/revenue-cycle-management",
       "title": "Revenue Cycle Management Services",
       "description": "Medical billing, coding, credentialing and AR follow-up services for U.S. physician practices. Inside your PM system, more claims collected.",
-      "focusKeyword": "revenue cycle management services"
+      "noindex": false,
+      "focusKeyword": "revenue cycle management services",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/services/revenue-cycle-management/denial-codes",
       "title": "Claim Denial Codes Explained",
       "description": "Plain-English guide to common claim denial codes (CO-16, CO-18, CO-29, CO-50, CO-97 and more): what they mean, how to fix them and how to prevent them.",
-      "focusKeyword": "claim denial codes"
+      "noindex": false,
+      "focusKeyword": "claim denial codes",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/services/virtual-staffing",
       "title": "Virtual Medical Staffing Services",
       "description": "Remote medical scribes, schedulers, receptionists, coordinators and virtual assistants for U.S. physician practices. Inside your systems under a BAA.",
-      "focusKeyword": "virtual medical staffing"
+      "noindex": false,
+      "focusKeyword": "virtual medical staffing",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/terms",
       "title": "Terms of Service",
       "description": "Terms of use for the Zenith Care Solutions website: access, permitted use, intellectual property, disclaimers and limits of liability. Please read before use.",
-      "focusKeyword": "terms of service"
+      "noindex": false,
+      "focusKeyword": "terms of service",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     },
     {
       "path": "/who-we-serve",
       "title": "Who We Serve",
       "description": "Zenith supports U.S. primary care, internal medicine and geriatric practices with remote care management, revenue cycle services and virtual staffing.",
-      "focusKeyword": "medical practices we serve"
+      "noindex": false,
+      "focusKeyword": "medical practices we serve",
+      "keywordSynonyms": [],
+      "nofollow": false,
+      "schemaType": "default"
     }
   ]
 }
