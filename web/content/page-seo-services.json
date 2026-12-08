@@ -101,26 +101,6 @@
       "schemaType": "default"
     },
     {
-      "path": "/services/medical-scheduler",
-      "title": "Remote Medical Scheduler Services",
-      "description": "Remote medical schedulers for U.S. practices. Fill the calendar, reduce no-shows and manage cancellations and reminders inside your own scheduling system.",
-      "noindex": false,
-      "focusKeyword": "remote medical scheduler",
-      "keywordSynonyms": [],
-      "nofollow": false,
-      "schemaType": "default"
-    },
-    {
-      "path": "/services/medical-receptionist",
-      "title": "Remote Medical Receptionists",
-      "description": "Remote medical receptionists for U.S. practices. Answer calls, route messages and handle patient intake professionally, inside your phone and EHR systems.",
-      "noindex": false,
-      "focusKeyword": "remote medical receptionist",
-      "keywordSynonyms": [],
-      "nofollow": false,
-      "schemaType": "default"
-    },
-    {
       "path": "/services/patient-care-coordinator",
       "title": "Patient Care Coordinator Services",
       "description": "Remote patient care coordinators for U.S. practices. Pre-visit prep, referral tracking, prior authorizations and inbox triage handled inside your EHR.",
@@ -132,8 +112,8 @@
     },
     {
       "path": "/services/virtual-assistant",
-      "title": "Medical Virtual Assistants",
-      "description": "Medical virtual assistant services for U.S. practices. Inbox management, data entry, records requests, and routine office tasks so your front desk can focus.",
+      "title": "Medical Virtual Assistants for the Front Office",
+      "description": "Remote medical virtual assistants for U.S. practices. Phones, scheduling, reminders, intake and records requests handled inside your systems under a BAA.",
       "noindex": false,
       "focusKeyword": "medical virtual assistant",
       "keywordSynonyms": [],

@@ -259,6 +259,36 @@
       "keywordSynonyms": [],
       "nofollow": false,
       "schemaType": "default"
+    },
+    {
+      "path": "/services/care-management/cpt-codes/99426",
+      "title": "CPT 99426: PCM by staff, 30 min",
+      "description": "CPT 99426 explained: Principal Care Management with 30 minutes of clinical staff time. Eligibility, documentation, 2026 rate and billing rules.",
+      "noindex": true
+    },
+    {
+      "path": "/services/care-management/cpt-codes/99427",
+      "title": "CPT 99427: PCM add-on by staff",
+      "description": "CPT 99427 explained: the PCM add-on for each extra 30 minutes of clinical staff time. Monthly limit, documentation and the 2026 national rate.",
+      "noindex": true
+    },
+    {
+      "path": "/services/care-management/cpt-codes/99487",
+      "title": "CPT 99487: Complex CCM, first 60 min",
+      "description": "CPT 99487 explained: complex CCM for patients needing 60 minutes of clinical staff time and moderate to high decision-making. Rules, rate and audit gaps.",
+      "noindex": true
+    },
+    {
+      "path": "/services/care-management/cpt-codes/99489",
+      "title": "CPT 99489: Complex CCM add-on",
+      "description": "CPT 99489 explained: the add-on to complex CCM for each additional 30 minutes of clinical staff time. Pairing rules, documentation and 2026 rate.",
+      "noindex": true
+    },
+    {
+      "path": "/services/care-management/cpt-codes/99490",
+      "title": "CPT 99490: CCM, first 20 minutes",
+      "description": "CPT 99490 explained: the base monthly CCM code. Time threshold, documentation, consent, who can perform it, the 2026 rate and common audit gaps.",
+      "noindex": true
     }
   ]
 }
