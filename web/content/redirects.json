@@ -1,4 +1,7 @@
 {
-  "exact": [],
+  "exact": [
+    { "from": "/services/medical-receptionist", "to": "/services/virtual-assistant", "permanent": true },
+    { "from": "/services/medical-scheduler", "to": "/services/virtual-assistant", "permanent": true }
+  ],
   "prefix": []
 }

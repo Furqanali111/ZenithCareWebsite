@@ -510,20 +510,10 @@ const CROSS_LINKS: Record<string, CrossLink> = {
     href: "/services/patient-care-coordinator",
     label: "patient care coordinator",
   },
-  "medical-scheduler": {
-    before: "Booking and call handling work together with a",
-    href: "/services/medical-receptionist",
-    label: "medical receptionist",
-  },
-  "medical-receptionist": {
-    before: "Heavy booking workloads are better served by our",
-    href: "/services/medical-scheduler",
-    label: "Medical Scheduler",
-  },
   "patient-care-coordinator": {
-    before: "Pre-visit prep pairs with calendar management from our",
-    href: "/services/medical-scheduler",
-    label: "Medical Scheduler",
+    before: "Pre-visit prep pairs with phones and calendar management from our",
+    href: "/services/virtual-assistant",
+    label: "Medical Virtual Assistant",
   },
   "virtual-assistant": {
     before: "Patient-facing workflows like referrals and authorizations belong to our",
