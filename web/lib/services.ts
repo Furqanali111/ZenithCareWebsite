@@ -183,6 +183,7 @@ const RPM_SERVICES: Service[] = [
       { question: "Who bills Medicare for CCM, my practice or Zenith?", answer: "Your practice remains the billing provider and bills Medicare for every CPT code. Zenith works as subcontracted clinical staff under your supervision and invoices your practice for the care-coordination labor. Zenith does not bill Medicare or patients." },
       { question: "Which patients qualify for Chronic Care Management?", answer: "Patients with two or more chronic conditions expected to last at least twelve months, enrolled in Medicare Part B, with documented consent and a care plan on file. A large share of most primary-care, internal-medicine, and geriatric panels qualifies." },
       { question: "Does CCM add work for my staff?", answer: "No. Zenith's clinical team does the monthly outreach, documentation, and time tracking inside your EHR, so your in-house staff stays focused on visits." },
+      { question: "How should we compare CCM vendors?", answer: "Ask who bills Medicare, who does the clinical work and under whose supervision, where documentation lives, how time is logged, and what the contract says about pricing and exit. Our guide lists [12 questions to ask before you sign with a CCM vendor](/resources/how-to-choose-a-ccm-vendor)." },
     ],
   },
   {
