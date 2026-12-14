@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-15: `feature/seo-keyword-research`
+US keyword research redone from scratch in `WebSiteDoc/SEO/KEYWORD_RESEARCH.md` (Search Console, US autocomplete, SERP checks). Old keyword map and clustering docs marked superseded. Top actions: 2027 CCM and RPM/RTM rule posts, APCM article.
+
 ### 2026-11-27: `feature/roll-roi-totals-success-tick`
 ROI calculator totals roll to each new value (reuses `CountUp`; screen readers hear only the final range). Contact form success state draws a circle, then a tick. Both are instant under reduced motion. Verified in a headless browser with Formspree stubbed; not watched by eye.
 
