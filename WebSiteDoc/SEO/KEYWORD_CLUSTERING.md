@@ -1,5 +1,7 @@
 # Keyword Clustering
 
+> **Superseded 2026-12-15 by [`KEYWORD_RESEARCH.md`](KEYWORD_RESEARCH.md).** Kept for history only.
+
 **Site:** https://www.thezcs.com/
 **Date:** 2026-10-19
 **Builds on:** [`KEYWORD_RESEARCH.md`](KEYWORD_RESEARCH.md) (this pass), [`KEYWORD_TO_URL_MAP.md`](KEYWORD_TO_URL_MAP.md) (2026-10-16), and the workbook's "Keyword Clusters" sheet. Clusters below are reconciled against the live `web/lib/services.ts` catalog, not re-invented.

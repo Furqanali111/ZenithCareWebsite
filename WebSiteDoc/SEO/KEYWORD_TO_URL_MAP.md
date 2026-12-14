@@ -1,5 +1,7 @@
 # Keyword to URL Map
 
+> **Superseded 2026-12-15 by [`KEYWORD_RESEARCH.md`](KEYWORD_RESEARCH.md).** Kept for history only.
+
 **Site:** https://thezcs.com/
 **Date:** 2026-10-16
 **Data sources:** SEO content workbook, existing `07-seo-and-aiseo-plan.md`, manual competitor research, site inspection. No paid keyword tool data available; search volumes are estimates from the SEO plan doc and should be validated with Google Keyword Planner or Semrush once account access exists.
