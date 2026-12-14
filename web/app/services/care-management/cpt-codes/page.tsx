@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CPT_BASE, cptByProgram, cptPath, getCpt, programMeta, type CptProgram } from "@/lib/cpt-codes";
-import { PFS_2026, PFS_CHECKED } from "@/lib/pfs-rates";
+import { PFS_2027, PFS_CHECKED } from "@/lib/pfs-rates";
 
 export const metadata: Metadata = pageMetadata({
   path: CPT_BASE,
@@ -96,24 +96,24 @@ const usd = (n: number) => `$${n.toFixed(2)}`;
 
 function RateTable() {
   return (
-    <section id="rates-2026" className="section-rhythm border-t border-border/60">
+    <section id="rates-2027" className="section-rhythm border-t border-border/60">
       <div className="mx-auto max-w-4xl px-6">
         <h2 className="font-serif text-2xl font-semibold tracking-tight text-brand-ink md:text-3xl">
-          2026 Medicare care management reimbursement rates
+          2027 Medicare care management reimbursement rates
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-body-ink">
-          National payment amounts for calendar year 2026, not adjusted for locality. Your
+          National payment amounts for calendar year 2027, not adjusted for locality. Your
           actual payment depends on your Medicare locality and payer. Checked {PFS_CHECKED}.
         </p>
         <div
           role="region"
-          aria-label="2026 rate table"
+          aria-label="2027 rate table"
           tabIndex={0}
           className="mt-6 overflow-x-auto rounded-xl border border-border"
         >
           <table className="w-full min-w-[34rem] bg-card text-left text-sm">
             <caption className="sr-only">
-              2026 Medicare national non-facility and facility rates by CPT code.
+              2027 Medicare national non-facility and facility rates by CPT code.
             </caption>
             <thead className="text-xs text-muted-foreground">
               <tr>
@@ -123,7 +123,7 @@ function RateTable() {
                 <th scope="col" className="px-4 py-3 text-right font-semibold">Facility</th>
               </tr>
             </thead>
-            {PFS_2026.map((g) => (
+            {PFS_2027.map((g) => (
               <tbody key={g.program} className="divide-y divide-border/70 text-ink-strong">
                 <tr className="border-t border-border bg-surface-tint">
                   <th scope="colgroup" colSpan={4} className="px-4 py-2 font-semibold text-brand-ink">
@@ -151,8 +151,8 @@ function RateTable() {
           </table>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Source: CMS 2026 Physician Fee Schedule relative values and the non-qualifying APM
-          conversion factor of $33.4009. Confirm in the{" "}
+          Source: CMS 2027 Physician Fee Schedule final rule relative values and the non-qualifying
+          APM conversion factor of $32.6286. Confirm in the{" "}
           <a
             href="https://www.cms.gov/medicare/physician-fee-schedule/search"
             target="_blank"

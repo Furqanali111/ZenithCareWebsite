@@ -12,7 +12,7 @@ Pinned context for every session in this repo. Read first.
 - **Legal entity (planned)**: Wyoming single-member LLC
 - **Service**: Chronic Care Management (CCM) for U.S. primary care, internal medicine, geriatrics
 - **Business model**: Subcontracted clinical staff provider. Zenith does NOT bill Medicare. The physician practice bills CMS using CPT 99490 / 99439 / 99487 / 99489 / 99491 / 99437 "incident to" supervision; the practice pays Zenith for care-coordination labor.
-- **Pitch math**: 200-patient CCM panel ≈ $13.2K/month Medicare reimbursement for the practice at base code.
+- **Pitch math**: 200-patient CCM panel ≈ $12.7K/month Medicare reimbursement for the practice at base code (2027 national rate $63.63; the site's rounded $64 shows $12,800).
 - **Expansion lane** (post-CCM): medical billing, provider credentialing, medical coding, AR follow-up — reuse same brand/domain.
 
 ## Target audience for the website

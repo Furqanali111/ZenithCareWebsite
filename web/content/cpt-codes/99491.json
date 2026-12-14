@@ -3,7 +3,7 @@
   "order": 50,
   "program": "ccm",
   "shortTitle": "CCM by the physician",
-  "metaDescription": "CPT 99491 explained: CCM time personally performed by a physician or qualified practitioner. Time threshold, rules, pairing with 99437 and 2026 rate.",
+  "metaDescription": "CPT 99491 explained: CCM time personally performed by a physician or qualified practitioner. Time threshold, rules, pairing with 99437 and 2027 rate.",
   "summary": "CCM reported when the physician or other qualified practitioner personally spends at least 30 minutes in the month on care management, instead of clinical staff time.",
   "time": "30 minutes personally performed by the practitioner per month",
   "performer": "The physician or other qualified practitioner personally",

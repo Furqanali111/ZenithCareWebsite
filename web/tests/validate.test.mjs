@@ -27,9 +27,9 @@ test("B2B text is not flagged as PHI", () => {
   ]) assert.equal(kind(t), null, t);
 });
 
-test("ROI: 200 patients at 100% is the $13,200 anchor, clamped inputs", () => {
-  assert.equal(estimateRoi(200, 1).monthlyMid, 13200);
+test("ROI: 200 patients at 100% is the $12,800 anchor, clamped inputs", () => {
+  assert.equal(estimateRoi(200, 1).monthlyMid, 12800);
   assert.equal(estimateRoi(-5, 2).monthlyMid, 0);
-  assert.equal(estimateRoi(10.9, 1).monthlyMid, 660);
+  assert.equal(estimateRoi(10.9, 1).monthlyMid, 640);
   assert.equal(roundToHundred(13249), 13200);
 });

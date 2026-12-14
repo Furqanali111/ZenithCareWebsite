@@ -410,7 +410,7 @@ function BillingTable({ service }: { service: Service }) {
     <div className="mt-6 overflow-hidden rounded-xl border border-border">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">
-          CPT codes and representative 2026 Medicare rates for {service.name}.
+          CPT codes and representative 2027 Medicare rates for {service.name}.
         </caption>
         <thead className="bg-card text-xs text-muted-foreground">
           <tr>

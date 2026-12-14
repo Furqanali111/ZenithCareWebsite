@@ -10,7 +10,7 @@
  * Narrative copy is Zenith's own, from the approved Service Page Copy document.
  * Each service carries its own four-item trust strip (so billing/coding/
  * credentialing pages no longer show CCM's CPT codes). Reimbursement figures
- * are 2026 Medicare national averages and vary by locality, kept qualified per
+ * are 2027 Medicare national averages and vary by locality, kept qualified per
  * the project's claims-hygiene rules. No PHI, no fabricated stats.
  */
 
@@ -214,16 +214,16 @@ const RPM_SERVICES: Service[] = [
       { icon: "file-signature", title: "Time logs and notes", body: "Audit-ready documentation in your EHR every month." },
     ],
     billing: [
-      { code: "99424", covers: "First 30 min/month, physician or QHP time", rate: "~$88" },
-      { code: "99425", covers: "Each additional 30 minutes, physician/QHP", rate: "~$61" },
-      { code: "99426", covers: "First 30 min/month, clinical staff", rate: "~$68" },
+      { code: "99424", covers: "First 30 min/month, physician or QHP time", rate: "~$84" },
+      { code: "99425", covers: "Each additional 30 minutes, physician/QHP", rate: "~$60" },
+      { code: "99426", covers: "First 30 min/month, clinical staff", rate: "~$67" },
       { code: "99427", covers: "Each additional 30 minutes, clinical staff", rate: "~$54" },
     ],
     billingNote:
       "PCM and CCM can't be billed for the same patient in the same month by the same provider, but a specialist can bill PCM for one condition while the patient's PCP separately bills CCM for others.",
     revenue: {
-      value: "~$68-$88 / mo",
-      note: "Per enrolled patient, depending on who performs the time. Figures are 2026 national averages and vary by locality.",
+      value: "~$67-$84 / mo",
+      note: "Per enrolled patient, depending on who performs the time. Figures are 2027 national averages and vary by locality.",
     },
     howItWorks: [
       { title: "Patient identification and enrollment", body: "We find patients with one serious, high-risk condition who meet PCM criteria and document their consent." },
@@ -278,15 +278,15 @@ const RPM_SERVICES: Service[] = [
       { icon: "file-signature", title: "Billing-ready records", body: "Reading counts and time logs organized for the month." },
     ],
     billing: [
-      { code: "99453", covers: "Initial device setup & patient education (once per episode of care)", rate: "~$22" },
-      { code: "99454", covers: "Device supply, 16+ days of data in 30 days", rate: "~$52/mo" },
-      { code: "99445", covers: "New for 2026: device supply, 2-15 days of data", rate: "~$52/mo" },
+      { code: "99453", covers: "Initial device setup & patient education (once per episode of care)", rate: "~$17" },
+      { code: "99454", covers: "Device supply, 16+ days of data in 30 days", rate: "~$41/mo" },
+      { code: "99445", covers: "New for 2026: device supply, 2-15 days of data", rate: "~$41/mo" },
       { code: "99457", covers: "First 20 min/month of monitoring & management", rate: "~$52" },
       { code: "99458", covers: "Each additional 20 minutes", rate: "~$41" },
       { code: "99470", covers: "New for 2026: first 10 minutes of management time", rate: "~$26" },
     ],
     revenue: {
-      value: "$150-$200+ / mo",
+      value: "$135-$175+ / mo",
       note: "Per enrolled patient, combining device-supply and management codes. Representative; actual results vary.",
     },
     howItWorks: [
@@ -341,18 +341,18 @@ const RPM_SERVICES: Service[] = [
       { icon: "file-signature", title: "Monthly documentation", body: "Clear logs of data days and management time." },
     ],
     billing: [
-      { code: "98975", covers: "Initial setup & patient education", rate: "~$22" },
-      { code: "98976", covers: "Respiratory monitoring device supply, 16-30 days", rate: "~$52/mo" },
-      { code: "98977", covers: "Musculoskeletal device supply, 16-30 days", rate: "~$51/mo" },
-      { code: "98984 / 98985", covers: "New for 2026: short-window supply, 2-15 days", rate: "~$51-$52" },
-      { code: "98980", covers: "First 20 min/month of treatment management", rate: "~$54" },
-      { code: "98981 / 98979", covers: "Additional 20 min, and the new 2026 first-10-minute code (98979)", rate: "~$41 / ~$26" },
+      { code: "98975", covers: "Initial setup & patient education", rate: "~$17" },
+      { code: "98976", covers: "Respiratory monitoring device supply, 16-30 days", rate: "~$41/mo" },
+      { code: "98977", covers: "Musculoskeletal device supply, 16-30 days", rate: "~$41/mo" },
+      { code: "98984 / 98985", covers: "New for 2026: short-window supply, 2-15 days", rate: "~$41" },
+      { code: "98980", covers: "First 20 min/month of treatment management", rate: "~$55" },
+      { code: "98981 / 98979", covers: "Additional 20 min, and the new 2026 first-10-minute code (98979)", rate: "~$42 / ~$34" },
     ],
     billingNote:
       "RPM tracks physiological vitals (blood pressure, glucose); RTM tracks therapeutic and functional data (pain, range of motion, adherence), and can be billed by therapists, not just physicians and mid-levels.",
     revenue: {
-      value: "~$90-$150 / mo",
-      note: "Per enrolled patient. Figures are 2026 national averages and vary by locality.",
+      value: "~$75-$140 / mo",
+      note: "Per enrolled patient. Figures are 2027 national averages and vary by locality.",
     },
     howItWorks: [
       { title: "Patient setup and enrollment", body: "Your clinician sets therapy goals and the data to track, and the patient gives consent." },
@@ -406,14 +406,14 @@ const RPM_SERVICES: Service[] = [
       { icon: "users", title: "Community referrals", body: "Arrange home health, equipment and support services." },
     ],
     billing: [
-      { code: "99495", covers: "Moderate complexity, face-to-face visit within 14 days", rate: "~$220" },
-      { code: "99496", covers: "High complexity, face-to-face visit within 7 days", rate: "~$299" },
+      { code: "99495", covers: "Moderate complexity, face-to-face visit within 14 days", rate: "~$212" },
+      { code: "99496", covers: "High complexity, face-to-face visit within 7 days", rate: "~$289" },
     ],
     billingNote:
       "Only one TCM code is billed per patient per 30-day period. The interactive contact within two business days of discharge is mandatory: miss that window and the episode isn't billable at all.",
     revenue: {
-      value: "$220-$299 / episode",
-      note: "One of Medicare's highest-paying care-management codes. Figures are 2026 national averages and vary by locality.",
+      value: "$212-$289 / episode",
+      note: "One of Medicare's highest-paying care-management codes. Figures are 2027 national averages and vary by locality.",
     },
     howItWorks: [
       { title: "Hospital discharge", body: "We watch admission and discharge notices and open a TCM case." },

@@ -1,13 +1,13 @@
 /**
  * CCM revenue math, representative, not a guarantee.
  *
- * Base assumption: CPT 99490 reimburses ~ $66 per enrolled patient per month
- * at the 2026 Medicare rate (base code only, no complex-CCM add-ons). Source:
+ * Base assumption: CPT 99490 reimburses ~ $64 per enrolled patient per month
+ * at the 2027 Medicare rate (base code only, no complex-CCM add-ons). Source:
  * Doc/Zenith_CCM_Launch_Roadmap (1).pdf §Core CCM Billing Facts. A 200-patient
- * fully-enrolled panel therefore nets ~ $13,200/month, which matches the
- * roadmap's revenue framing.
+ * fully-enrolled panel therefore nets ~ $12,800/month (the roadmap's $13.2K
+ * framing used 2026 rates).
  *
- * Exact 2026 figures live in pfs-rates.ts; a test keeps these rounded copies in step.
+ * Exact 2027 figures live in pfs-rates.ts; a test keeps these rounded copies in step.
  *
  * We render the result as a ±10% range so the UI never pretends to be exact, 
  * actual mix of CPT 99439 / 99487 / 99489 add-ons swings the number both ways.
@@ -15,15 +15,15 @@
  * SINGLE SOURCE OF TRUTH for every page that mentions a CCM rate: the services
  * page CPT table and the homepage revenue card both read from here. CMS
  * republishes the Physician Fee Schedule every January, update ONLY this file
- * when the 2027 rates land and all callers follow.
+ * when the 2028 rates land and all callers follow.
  */
 export const CPT_RATES = {
-  "99490": 66,
+  "99490": 64,
   "99439": 50,
-  "99487": 144,
-  "99489": 78,
-  "99491": 89,
-  "99437": 63,
+  "99487": 141,
+  "99489": 76,
+  "99491": 85,
+  "99437": 60,
 } as const;
 
 export type CptCode = keyof typeof CPT_RATES;
@@ -98,7 +98,7 @@ export function formatRange(low: number, high: number): string {
 /* Fails loud in dev, console.assert is intentionally not enough.            */
 /* -------------------------------------------------------------------------- */
 if (process.env.NODE_ENV !== "production" && typeof window === "undefined") {
-  if (ANCHOR_MONTHLY !== 13200) {
+  if (ANCHOR_MONTHLY !== 12800) {
     throw new Error(
       `roi: ANCHOR_MONTHLY drifted to ${ANCHOR_MONTHLY}. ` +
         `If CMS repriced CPT 99490, also check: homepage revenue card, services page CPT table.`,
