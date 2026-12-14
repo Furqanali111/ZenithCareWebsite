@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { PFS_2026 } from "../lib/pfs-rates.ts";
+import { PFS_2027 } from "../lib/pfs-rates.ts";
 import { CPT_RATES } from "../lib/roi.ts";
 
-const rows = PFS_2026.flatMap((g) => g.rows);
+const rows = PFS_2027.flatMap((g) => g.rows);
 const rounded = Object.fromEntries(rows.map(([code, , rate]) => [code, Math.round(rate)]));
 
 test("rounded rates used around the site match the CMS table", () => {

@@ -84,7 +84,7 @@ export default async function CptCodePage({
     ["Time threshold", c.time],
     ["Who performs it", c.performer],
     ["How often", c.frequency],
-    ["Approx. 2026 national rate", c.rate],
+    ["Approx. 2027 national rate", c.rate],
   ];
 
   return (
@@ -185,7 +185,7 @@ export default async function CptCodePage({
             for how the program runs.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Educational summary, not billing or legal advice. Rates are 2026
+            Educational summary, not billing or legal advice. Rates are 2027
             Medicare national averages and vary by locality and payer. Confirm
             current rules in the CMS Physician Fee Schedule and with your
             Medicare Administrative Contractor.

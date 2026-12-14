@@ -74,7 +74,7 @@ export default function ServicesOverviewPage() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-body-ink">
               A quick side-by-side of the five care-management programs.
-              Reimbursement figures are 2026 Medicare national averages and vary
+              Reimbursement figures are 2027 Medicare national averages and vary
               by locality and payer.
             </p>
           </Reveal>
@@ -312,7 +312,7 @@ const COMPARISON = [
     slug: "principal-care-management",
     eligibility: "1 high-risk condition, 3+ months",
     codes: "99424, 99425, 99426, 99427",
-    rate: "~$68-$88/mo",
+    rate: "~$67-$84/mo",
     whoCanBill: "Physician, NP, PA, clinical staff",
   },
   {
@@ -320,7 +320,7 @@ const COMPARISON = [
     slug: "remote-patient-monitoring",
     eligibility: "Acute/chronic condition + connected device",
     codes: "99453, 99454, 99445, 99457, 99458, 99470",
-    rate: "~$150-$200+/mo",
+    rate: "~$135-$175+/mo",
     whoCanBill: "Physician, NP, PA",
   },
   {
@@ -328,7 +328,7 @@ const COMPARISON = [
     slug: "remote-therapeutic-monitoring",
     eligibility: "Respiratory/MSK condition, app or device",
     codes: "98975, 98976/98977, 98980, 98981",
-    rate: "~$90-$150/mo",
+    rate: "~$75-$140/mo",
     whoCanBill: "Physician, NP, PA, PT, OT, SLP",
   },
   {
@@ -336,7 +336,7 @@ const COMPARISON = [
     slug: "transitional-care-management",
     eligibility: "Post-discharge, 30-day window",
     codes: "99495, 99496",
-    rate: "$220-$299/episode",
+    rate: "$212-$289/episode",
     whoCanBill: "Physician, NP, PA",
   },
 ];

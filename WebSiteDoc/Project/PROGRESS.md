@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-15: `feature/medicare-rates-2027`
+Site rates moved to CY 2027 (CMS-1848-F Addendum B x $32.6286): `lib/pfs-rates.ts` (`PFS_2027`), rounded `CPT_RATES` (99490 now $64, 200-patient anchor $12,800), services, CPT code pages, FAQ and posts. `cpt-99490-2026` keeps its 2026 figures with a 2027 update note. Merge on or after 1 January 2027.
+
 ### 2026-12-15: `feature/rpm-billing-guidelines-2027`
 New article `/resources/rpm-billing-guidelines-2027`: 2027 RPM/RTM initiating visit, RTM established-patient rule, about 21% device code cuts (rates from CMS-1848-F Addendum B x $32.6286), and the Jan 1 2029 direct employment rule, all checked against the Federal Register text. Analyzer score 100. Links to the CCM 2027 article (#212). Needs clinical review.
 

@@ -22,7 +22,7 @@
       "id": "ccm-cpt-codes",
       "category": "Billing",
       "question": "Which CPT codes does CCM use?",
-      "answer": "Six codes make up a CCM program. CPT 99490 is the base code (20+ minutes of clinical staff time per month). CPT 99439 is the 20-minute add-on. CPT 99487 is Complex CCM (60+ minutes with moderate-to-high medical decision-making). CPT 99489 is the Complex add-on (each additional 30 minutes). CPT 99491 and 99437 cover time the physician personally performs instead of clinical staff. The services page has the full reference table with 2026 rate estimates."
+      "answer": "Six codes make up a CCM program. CPT 99490 is the base code (20+ minutes of clinical staff time per month). CPT 99439 is the 20-minute add-on. CPT 99487 is Complex CCM (60+ minutes with moderate-to-high medical decision-making). CPT 99489 is the Complex add-on (each additional 30 minutes). CPT 99491 and 99437 cover time the physician personally performs instead of clinical staff. The services page has the full reference table with 2027 rate estimates."
     },
     {
       "id": "who-bills-medicare",
@@ -33,8 +33,8 @@
     {
       "id": "2026-ccm-rate",
       "category": "Billing",
-      "question": "What does CPT 99490 reimburse in 2026?",
-      "answer": "The 2026 national-average Medicare rate for CPT 99490 is approximately $66 per enrolled patient per month at base code. Actual amounts vary by Medicare locality (geographic adjustment) and payer contract. A 200-patient panel fully enrolled at the base code therefore nets roughly $13,200/month to the practice, the anchor figure the roadmap and ROI calculator both use."
+      "question": "What does CPT 99490 reimburse in 2027?",
+      "answer": "The 2027 national-average Medicare rate for CPT 99490 is approximately $64 per enrolled patient per month at base code. Actual amounts vary by Medicare locality (geographic adjustment) and payer contract. A 200-patient panel fully enrolled at the base code therefore nets roughly $12,800/month to the practice, the anchor figure the roadmap and ROI calculator both use."
     },
     {
       "id": "complex-ccm-when",
