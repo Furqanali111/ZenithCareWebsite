@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-15: `feature/rpm-billing-guidelines-2027`
+New article `/resources/rpm-billing-guidelines-2027`: 2027 RPM/RTM initiating visit, RTM established-patient rule, about 21% device code cuts (rates from CMS-1848-F Addendum B x $32.6286), and the Jan 1 2029 direct employment rule, all checked against the Federal Register text. Analyzer score 100. Links to the CCM 2027 article (#212). Needs clinical review.
+
 ### 2026-12-15: `feature/ccm-billing-guidelines-2027`
 New article `/resources/ccm-billing-guidelines-2027`: 2027 CCM rates computed from the CMS-1848-F Addendum B RVUs x $32.6286, rule changes checked against the Federal Register text. Site analyzer score 99. Needs Muhammad Usman's clinical review before `reviewedAt` is set.
 
