@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-15: `feature/ccm-billing-guidelines-2027`
+New article `/resources/ccm-billing-guidelines-2027`: 2027 CCM rates computed from the CMS-1848-F Addendum B RVUs x $32.6286, rule changes checked against the Federal Register text. Site analyzer score 99. Needs Muhammad Usman's clinical review before `reviewedAt` is set.
+
 ### 2026-12-15: `feature/seo-keyword-research`
 US keyword research redone from scratch in `WebSiteDoc/SEO/KEYWORD_RESEARCH.md` (Search Console, US autocomplete, SERP checks). Old keyword map and clustering docs marked superseded. Top actions: 2027 CCM and RPM/RTM rule posts, APCM article.
 
