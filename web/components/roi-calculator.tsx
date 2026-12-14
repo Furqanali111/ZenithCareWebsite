@@ -87,7 +87,7 @@ export function RoiCalculator() {
           />
           <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
             Representative figures only. Assumes CPT 99490 base-code billing
-            at the 2026 Medicare rate. Actual reimbursement varies with
+            at the 2027 Medicare rate. Actual reimbursement varies with
             complex-CCM add-ons (99439 / 99487 / 99489), payer mix, and
             enrollment conversion. Zenith does not bill Medicare directly;
             the billing practitioner remains the practice.

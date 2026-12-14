@@ -46,7 +46,7 @@ export default function RoiCalculatorPage() {
             leaves your browser, the calculator is entirely client-side.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            The estimate uses 2026 national-average Medicare rates for CPT 99490
+            The estimate uses 2027 national-average Medicare rates for CPT 99490
             (base CCM) and typical add-on utilization. Actual reimbursement
             varies by locality, payer mix, and documentation completeness. Enter
             your eligible patient count and expected enrollment rate to see the

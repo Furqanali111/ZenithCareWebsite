@@ -7,7 +7,7 @@
  * same silo, and out to posts tagged for that program. See the code page.
  *
  * Content rules (claims hygiene): descriptions are paraphrased, never verbatim
- * AMA text. Rates are 2026 Medicare national averages and vary by locality. CCM
+ * AMA text. Rates are 2027 Medicare national averages and vary by locality. CCM
  * rates read from roi.ts so they never drift. Entries are educational, not
  * billing advice. Zenith does not bill Medicare.
  *
