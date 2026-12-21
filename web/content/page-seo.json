@@ -232,11 +232,15 @@
     },
     {
       "path": "/services/virtual-staffing",
-      "title": "Virtual Medical Staffing Services",
-      "description": "Virtual medical staffing for U.S. physician practices. Scribes, schedulers, receptionists, coordinators, and assistants inside your systems, under a BAA.",
+      "title": "Virtual Medical Staff Services",
+      "description": "Virtual medical staff for U.S. physician practices: remote scribes, schedulers, receptionists, and care coordinators working inside your EHR under a signed BAA.",
       "noindex": false,
-      "focusKeyword": "virtual medical staffing",
-      "keywordSynonyms": [],
+      "focusKeyword": "virtual medical staff",
+      "keywordSynonyms": [
+        "virtual medical staffing",
+        "healthcare virtual staff services",
+        "virtual medical office staffing"
+      ],
       "nofollow": false,
       "schemaType": "default"
     },
