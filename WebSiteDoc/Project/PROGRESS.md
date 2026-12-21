@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-22: `feature/seo-rpm-links-virtual-staffing`
+RPM 2027 post linked from `ccm-vs-rpm-vs-pcm`, `rpm-setup-guide` and `ccm-billing-guidelines-2027` (GSC: "Discovered, not indexed"). `/services/virtual-staffing` retargeted to "virtual medical staff" (title, meta, H1, lead, synonyms) plus a telehealth staffing FAQ, from GSC queries at positions 87 to 97.
+
 ### 2026-12-22: `defect/seo-history-type-cast`
 `develop` build fixed: `lib/seo-dashboard-data.ts` casts `seo-history.json` via `unknown`, since the weekly snapshots (from bc5b0c5) made the JSON-inferred type incomparable with `HistoryEntry` (TS2352).
 
