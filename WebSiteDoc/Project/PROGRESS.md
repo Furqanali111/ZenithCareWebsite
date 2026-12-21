@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-22: `feature/comparison-post-apcm-tcm`
+`ccm-vs-rpm-vs-pcm` now covers six programs: APCM row, section and billing combinations added, title/meta name TCM and APCM (top GSC query "ccm tcm rpm"), keyword synonyms and CMS sources added. Analyzer 72 to 100.
+
 ### 2026-12-22: `feature/apcm-billing-codes`
 New article `/resources/apcm-billing-codes-g0556-g0557-g0558` (focus "apcm billing codes", analyzer 100): 2027 rates for G0556-G0558 and add-ons G0568-G0570 from CMS-1848-F Addendum B, 13 service elements, consent, initiating visit, concurrent billing, APCM vs. CCM break-even (G0557 = 83% of 99490), contracted staff allowed. Linked from `ccm-billing-guidelines-2027` and `ccm-vs-rpm-vs-pcm`.
 
