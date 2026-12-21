@@ -88,8 +88,8 @@
     ]
   },
   "staffing": {
-    "title": "Remote medical staff who absorb the admin that slows your team down.",
-    "lead": "Trained remote medical professionals, scribes, schedulers, receptionists, patient care coordinators, and virtual assistants, who take the clinical admin off your in-house team, inside your systems, under a signed BAA, at a flat monthly rate.",
+    "title": "Virtual medical staff who take the admin off your team.",
+    "lead": "Virtual medical staff for U.S. practices: trained remote scribes, schedulers, receptionists, patient care coordinators, and virtual assistants, who take the clinical admin off your in-house team, inside your systems, under a signed BAA, at a flat monthly rate.",
     "features": [
       {
         "heading": "Delegate the admin, keep the focus on patients",
@@ -128,6 +128,10 @@
       {
         "question": "Do virtual staff work inside our EHR?",
         "answer": "Yes. Zenith staff work inside your EHR and other practice systems under a signed Business Associate Agreement. No protected health information is exported to a separate platform."
+      },
+      {
+        "question": "Is this the same as telehealth staffing?",
+        "answer": "Not quite. Zenith does not supply physicians or nurses to see patients. Our virtual medical staff handle the work around telehealth visits: booking video visits, reminders, intake, documentation and follow-up calls, so your clinicians can focus on the visit itself."
       }
     ]
   }
