@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-22: `feature/apcm-billing-codes`
+New article `/resources/apcm-billing-codes-g0556-g0557-g0558` (focus "apcm billing codes", analyzer 100): 2027 rates for G0556-G0558 and add-ons G0568-G0570 from CMS-1848-F Addendum B, 13 service elements, consent, initiating visit, concurrent billing, APCM vs. CCM break-even (G0557 = 83% of 99490), contracted staff allowed. Linked from `ccm-billing-guidelines-2027` and `ccm-vs-rpm-vs-pcm`.
+
 ### 2026-12-22: `feature/seo-rpm-links-virtual-staffing`
 RPM 2027 post linked from `ccm-vs-rpm-vs-pcm`, `rpm-setup-guide` and `ccm-billing-guidelines-2027` (GSC: "Discovered, not indexed"). `/services/virtual-staffing` retargeted to "virtual medical staff" (title, meta, H1, lead, synonyms) plus a telehealth staffing FAQ, from GSC queries at positions 87 to 97.
 
