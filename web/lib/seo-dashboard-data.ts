@@ -38,7 +38,7 @@ async function ownOrigin() {
 
 // Empty JSON arrays infer as never[], so give the files their real shape.
 const { exact: redirects, prefix: prefixRedirects } = redirectsFile as { exact: { from: string; to: string }[]; prefix: { from: string; to: string }[] };
-const history = (historyFile as { entries: HistoryEntry[] }).entries;
+const history = (historyFile as unknown as { entries: HistoryEntry[] }).entries;
 
 type Extra = {
   sitemap: string[] | null;
