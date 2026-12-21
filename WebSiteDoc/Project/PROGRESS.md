@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-22: `defect/seo-history-type-cast`
+`develop` build fixed: `lib/seo-dashboard-data.ts` casts `seo-history.json` via `unknown`, since the weekly snapshots (from bc5b0c5) made the JSON-inferred type incomparable with `HistoryEntry` (TS2352).
+
 ### 2026-12-15: `feature/medicare-rates-2027`
 Site rates moved to CY 2027 (CMS-1848-F Addendum B x $32.6286): `lib/pfs-rates.ts` (`PFS_2027`), rounded `CPT_RATES` (99490 now $64, 200-patient anchor $12,800), services, CPT code pages, FAQ and posts. `cpt-99490-2026` keeps its 2026 figures with a 2027 update note. Merge on or after 1 January 2027.
 
