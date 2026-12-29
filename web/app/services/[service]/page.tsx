@@ -18,7 +18,8 @@ import { TrustStrip } from "@/components/trust-strip";
 import { FeatureGrid } from "@/components/feature-grid";
 import { ScrollStack } from "@/components/scroll-stack";
 import { FaqSection } from "@/components/faq-section";
-import { Sources, SOURCES, CMS_CCM_BOOKLET } from "@/components/sources";
+import { ResourceLinks } from "@/components/resource-links";
+import { Sources, SOURCES, CMS_CCM_PAGE } from "@/components/sources";
 import { CONTENT_UPDATED } from "@/lib/site";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import {
@@ -29,7 +30,6 @@ import {
   type Service,
   SERVICE_TAGS,
 } from "@/lib/services";
-import { getAllPosts } from "@/content/posts";
 import { getCpt, cptPath, CPT_BASE } from "@/lib/cpt-codes";
 import { DENIAL_BASE } from "@/lib/denial-codes";
 
@@ -291,7 +291,7 @@ export default async function ServicePage({
       ) : null}
 
       {/* ─── Related resources (blog links for service-to-content SEO) ── */}
-      <ServiceResources slug={s.slug} name={s.name} />
+      <ResourceLinks tags={SERVICE_TAGS[s.slug] ?? []} heading={`${s.name} resources`} limit={8} />
 
       {/* ─── Cross-category link note ────────────────────────────────── */}
       <CrossLinkNote slug={s.slug} />
@@ -309,7 +309,7 @@ export default async function ServicePage({
         <Sources
           links={
             ["chronic-care-management", "principal-care-management"].includes(s.slug)
-              ? [CMS_CCM_BOOKLET, ...SOURCES.care]
+              ? [CMS_CCM_PAGE, ...SOURCES.care]
               : SOURCES.care
           }
           updated={CONTENT_UPDATED}
@@ -347,46 +347,6 @@ export default async function ServicePage({
 }
 
 /* -------------------------------------------------------------------------- */
-
-/** Tag-driven resource links; renders nothing when no matching posts exist. */
-function ServiceResources({ slug, name }: { slug: string; name: string }) {
-  const tags = SERVICE_TAGS[slug];
-  if (!tags) return null;
-  // shortcut: caps at 8; raise when a service has a large content library
-  const posts = getAllPosts()
-    .filter((p) => tags.some((t) => p.tags.includes(t)))
-    .slice(0, 8);
-  if (posts.length === 0) return null;
-  return (
-    <section className="section-rhythm border-t border-border/60">
-      <div className="mx-auto max-w-[90rem] px-6">
-        <Reveal className="max-w-2xl">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight text-brand-ink md:text-3xl">
-            {name} resources
-          </h2>
-        </Reveal>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/resources/${p.slug}`}
-                className="spotlight-edge group flex items-start gap-3 rounded-xl border border-border/70 bg-card p-5 transition-[translate,box-shadow,border-color,background-color] hover:-translate-y-0.5 hover:border-[color:var(--color-teal-500)]/40 hover:shadow-lg"
-              >
-                <ArrowRight
-                  className="mt-0.5 size-4 shrink-0 text-brand-accent transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-                <span className="text-sm font-medium leading-snug text-brand-ink group-hover:text-brand-accent">
-                  {p.title}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 /** Silo link down: "99487 / 99489" -> each code links to its page if one exists. */
 function CodeLinks({ codes }: { codes: string }) {

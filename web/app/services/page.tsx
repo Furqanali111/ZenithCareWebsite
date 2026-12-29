@@ -9,7 +9,8 @@ import { Reveal } from "@/components/reveal";
 import { ServiceGrid } from "@/components/service-grid";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CPT_RATES } from "@/lib/roi";
-import { servicesByCategory, categoryMeta, type Service } from "@/lib/services";
+import { servicesByCategory, categoryMeta, type Service, SERVICE_TAGS } from "@/lib/services";
+import { ResourceLinks } from "@/components/resource-links";
 
 const PATH = "/services";
 
@@ -174,6 +175,12 @@ export default function ServicesOverviewPage() {
           </Reveal>
         </div>
       </section>
+
+      <ResourceLinks
+        tags={Object.values(SERVICE_TAGS).flat()}
+        heading="Guides and resources"
+        limit={9}
+      />
 
       {/* ─── Final CTA ───────────────────────────────────────────────── */}
       <section className="border-t border-border/60 bg-background">

@@ -389,11 +389,11 @@ export default function HomePage() {
 /* -------------------------------------------------------------------------- */
 
 /* -------------------------------------------------------------------------- */
-/* Resources preview, shows latest 3 blog posts.                             */
+/* Resources preview, shows latest 6 blog posts.                             */
 /* -------------------------------------------------------------------------- */
 
 function ResourcesPreview() {
-  const posts = getAllPosts().slice(0, 3);
+  const posts = getAllPosts().slice(0, 6);
   if (posts.length === 0) return null;
   return (
     <section className="section-rhythm">

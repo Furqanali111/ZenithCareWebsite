@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { pageMetadata, JsonLd, breadcrumbLd, webPageLd } from "@/lib/seo";
 import { CONTENT_UPDATED } from "@/lib/site";
 import { Button } from "@/components/ui/button";
@@ -20,7 +19,7 @@ import {
   programMeta,
 } from "@/lib/cpt-codes";
 import { SERVICE_TAGS } from "@/lib/services";
-import { getAllPosts } from "@/content/posts";
+import { ResourceLinks } from "@/components/resource-links";
 
 type Params = { code: string };
 
@@ -73,12 +72,6 @@ export default async function CptCodePage({
       (s) => s.code !== c.code && !c.pairsWith.includes(s.code),
     ),
   ];
-
-  // Posts tagged for this program (same tag source the program page uses).
-  const tags = SERVICE_TAGS[program.serviceSlug] ?? [];
-  const posts = getAllPosts()
-    .filter((p) => tags.some((t) => p.tags.includes(t)))
-    .slice(0, 4);
 
   const facts: [string, string][] = [
     ["Time threshold", c.time],
@@ -221,34 +214,11 @@ export default async function CptCodePage({
         </section>
       ) : null}
 
-      {/* ─── Guides (posts tagged for this program) ──────────────────── */}
-      {posts.length > 0 ? (
-        <section className="section-rhythm border-t border-border/60">
-          <div className="mx-auto max-w-[90rem] px-6">
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-brand-ink md:text-3xl">
-              {program.label} guides
-            </h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {posts.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/resources/${p.slug}`}
-                    className="spotlight-edge group flex items-start gap-3 rounded-xl border border-border/70 bg-card p-5 transition-[translate,box-shadow,border-color,background-color] hover:-translate-y-0.5 hover:border-[color:var(--color-teal-500)]/40 hover:shadow-lg"
-                  >
-                    <ArrowRight
-                      className="mt-0.5 size-4 shrink-0 text-brand-accent"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm font-medium leading-snug text-brand-ink group-hover:text-brand-accent">
-                      {p.title}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
+      <ResourceLinks
+        tags={SERVICE_TAGS[program.serviceSlug] ?? []}
+        heading={`${program.label} guides`}
+        limit={6}
+      />
 
       <FaqSection
         heading={`CPT ${c.code}: common questions`}
