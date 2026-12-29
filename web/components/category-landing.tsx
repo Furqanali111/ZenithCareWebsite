@@ -9,7 +9,8 @@ import { FeatureRows } from "@/components/feature-rows";
 import { FaqSection } from "@/components/faq-section";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ServiceGrid } from "@/components/service-grid";
-import { servicesByCategory, categoryMeta, type ServiceCategory } from "@/lib/services";
+import { ResourceLinks } from "@/components/resource-links";
+import { servicesByCategory, categoryMeta, SERVICE_TAGS, type ServiceCategory } from "@/lib/services";
 import { categoryContent } from "@/lib/categories";
 import { CPT_BASE } from "@/lib/cpt-codes";
 import { DENIAL_BASE } from "@/lib/denial-codes";
@@ -108,6 +109,11 @@ export function CategoryLanding({ category }: { category: ServiceCategory }) {
           ) : null}
         </div>
       </section>
+
+      <ResourceLinks
+        tags={services.flatMap((s) => SERVICE_TAGS[s.slug] ?? [])}
+        heading={`${label} resources`}
+      />
 
       {/* ─── FAQ (emits FAQPage JSON-LD) ─────────────────────────────── */}
       <FaqSection

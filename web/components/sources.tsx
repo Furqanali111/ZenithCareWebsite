@@ -5,10 +5,9 @@ const CMS_PFS_2027_RULE = {
   label: "CY 2027 Physician Fee Schedule final rule (CMS fact sheet)",
   href: "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule",
 };
-// shortcut: one CMS PDF, already linked from several posts; recheck if CMS moves it.
-export const CMS_CCM_BOOKLET = {
-  label: "CMS Chronic Care Management booklet",
-  href: "https://www.cms.gov/files/document/chroniccaremanagement.pdf",
+export const CMS_CCM_PAGE = {
+  label: "CMS Chronic Care Management services page",
+  href: "https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/chronic-care-management-services",
 };
 const CMS_PFS = {
   label: "CMS Physician Fee Schedule",

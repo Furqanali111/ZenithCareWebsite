@@ -22,6 +22,9 @@ This is the "what has been done / what is being done / what is next" log. **Upda
 
 ## Done
 
+### 2026-12-29: `feature/article-links-2027-refresh`
+Index check found 15 of 24 articles and all 31 code pages not in Google. Article lists added to `/services` and the three category hubs (shared `components/resource-links.tsx`, also used by the service and CPT code pages), home shows 6 posts. `cpt-99426-99427-pcm-time-requirements` and `cpt-99490-documentation-checklist` refreshed for 2027 (rates, CMS sources, APCM rule), analyzer 85 and 87 to 100.
+
 ### 2026-12-22: `feature/comparison-post-apcm-tcm`
 `ccm-vs-rpm-vs-pcm` now covers six programs: APCM row, section and billing combinations added, title/meta name TCM and APCM (top GSC query "ccm tcm rpm"), keyword synonyms and CMS sources added. Analyzer 72 to 100.
 
